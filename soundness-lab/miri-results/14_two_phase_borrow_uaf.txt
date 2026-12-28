@@ -1,0 +1,29 @@
+error: Undefined Behavior: trying to retag from <458> for Unique permission at alloc235[0x0], but that tag does not exist in the borrow stack for this location
+  --> src\bin\v14_two_phase_borrow_uaf.rs:33:32
+   |
+33 |         drop(std::mem::replace(r.unwrap(), Box::new(9999)));
+   |                                ^
+   |                                |
+   |                                this error occurs as part of retag at alloc235[0x0..0x8]
+   |                                while retagging field .<enum-variant(Some)>.0
+   |
+   = help: this indicates a potential bug in the program: it performed an invalid operation, but the Stacked Borrows rules it violated are still experimental
+   = help: see https://github.com/rust-lang/unsafe-code-guidelines/blob/master/wip/stacked-borrows.md for further information
+help: <458> was created by a Unique retag at offsets [0x0..0x8]
+  --> src\bin\v14_two_phase_borrow_uaf.rs:18:13
+   |
+18 | /             r = Some(v.insert(match cond() {
+19 | |                 false => break 'b,
+20 | |                 true => Box::new(1337),
+21 | |             }));
+   | |_______________^
+help: <458> was later invalidated at offsets [0x0..0x8] by a SharedReadOnly retag
+  --> src\bin\v14_two_phase_borrow_uaf.rs:30:27
+   |
+30 |         let inner: &i32 = v.as_ref().unwrap();
+   |                           ^
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+
