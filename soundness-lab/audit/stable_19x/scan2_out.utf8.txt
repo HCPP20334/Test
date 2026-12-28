@@ -1,0 +1,57 @@
+safe fns since 1.90 with unsafe in body: 56
+1.91 core\src\cell.rs:755 pub const fn as_array_of_cells(&self) -> &[Cell<T>; N] {
+1.93 core\src\time.rs:334 pub const fn from_nanos_u128(nanos: u128) -> Duration {
+1.95 core\src\alloc\layout.rs:550 pub const fn extend_packed(&self, next: Self) -> Result<Self, LayoutError> {
+1.91 core\src\array\mod.rs:54 pub fn repeat<T: Clone, const N: usize>(val: T) -> [T; N] {
+1.94 core\src\cell\lazy.rs:179 pub fn force_mut(this: &mut LazyCell<T, F>) -> &mut T {
+1.94 core\src\cell\lazy.rs:301 pub fn get(this: &LazyCell<T, F>) -> Option<&T> {
+1.98 core\src\fmt\num.rs:276 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:320 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:764 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:796 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.93 core\src\mem\maybe_uninit.rs:1163 pub const fn write_copy_of_slice(&mut self, src: &[T]) -> &mut [T]
+1.93 core\src\mem\maybe_uninit.rs:1223 pub fn write_clone_of_slice(&mut self, src: &[T]) -> &mut [T]
+1.92 core\src\panic\location.rs:233 pub const fn file_as_c_str(&self) -> &'a CStr {
+1.93 core\src\slice\mod.rs:853 pub const fn as_array<const N: usize>(&self) -> Option<&[T; N]> {
+1.93 core\src\slice\mod.rs:872 pub const fn as_mut_array<const N: usize>(&mut self) -> Option<&mut [T; N]> {
+1.91 core\src\str\mod.rs:424 pub const fn floor_char_boundary(&self, index: usize) -> usize {
+1.98 core\src\sync\atomic.rs:647 pub const fn from_mut(v: &mut bool) -> &mut Self {
+1.98 core\src\sync\atomic.rs:682 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [bool] {
+1.98 core\src\sync\atomic.rs:707 pub const fn from_mut_slice(v: &mut [bool]) -> &mut [Self] {
+1.98 core\src\sync\atomic.rs:1630 pub const fn from_mut(v: &mut *mut T) -> &mut Self {
+1.98 core\src\sync\atomic.rs:1674 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [*mut T] {
+1.98 core\src\sync\atomic.rs:1709 pub const fn from_mut_slice(v: &mut [*mut T]) -> &mut [Self] {
+1.91 core\src\sync\atomic.rs:2309 pub fn fetch_byte_add(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2345 pub fn fetch_byte_sub(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2396 pub fn fetch_or(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2446 pub fn fetch_and(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2494 pub fn fetch_xor(&self, val: usize, order: Ordering) -> *mut T {
+1.98 core\src\sync\atomic.rs:2782 pub const fn from_mut(v: &mut $int_type) -> &mut Self {
+1.98 core\src\sync\atomic.rs:2823 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [$int_type] {
+1.98 core\src\sync\atomic.rs:2859 pub const fn from_mut_slice(v: &mut [$int_type]) -> &mut [Self] {
+1.92 alloc\src\boxed.rs:944 pub fn new_zeroed_slice(len: usize) -> Box<[mem::MaybeUninit<T>]> {
+1.99 alloc\src\boxed.rs:1495 pub fn into_non_null(b: Self) -> NonNull<T> {
+1.92 alloc\src\rc.rs:546 pub fn new_zeroed() -> Rc<mem::MaybeUninit<T>> {
+1.92 alloc\src\rc.rs:1160 pub fn new_zeroed_slice(len: usize) -> Rc<[mem::MaybeUninit<T>]> {
+1.99 alloc\src\string.rs:691 pub fn from_utf8_lossy_owned(v: Vec<u8>) -> String {
+1.98 alloc\src\string.rs:789 pub fn from_utf16le(v: &[u8]) -> Result<String, FromUtf16Error> {
+1.98 alloc\src\string.rs:827 pub fn from_utf16le_lossy(v: &[u8]) -> String {
+1.98 alloc\src\string.rs:862 pub fn from_utf16be(v: &[u8]) -> Result<String, FromUtf16Error> {
+1.98 alloc\src\string.rs:900 pub fn from_utf16be_lossy(v: &[u8]) -> String {
+1.99 alloc\src\string.rs:2283 pub fn into_utf8_lossy(self) -> String {
+1.92 alloc\src\sync.rs:561 pub fn new_zeroed() -> Arc<mem::MaybeUninit<T>> {
+1.92 alloc\src\sync.rs:1315 pub fn new_zeroed_slice(len: usize) -> Arc<[mem::MaybeUninit<T>]> {
+1.95 alloc\src\collections\linked_list.rs:868 pub fn push_front_mut(&mut self, elt: T) -> &mut T {
+1.95 alloc\src\collections\linked_list.rs:939 pub fn push_back_mut(&mut self, elt: T) -> &mut T {
+1.99 alloc\src\vec\mod.rs:876 pub const fn into_parts(self) -> (NonNull<T>, usize, usize) {
+1.95 alloc\src\vec\mod.rs:1027 pub fn push_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\vec\mod.rs:2333 pub fn insert_mut(&mut self, index: usize, element: T) -> &mut T {
+1.99 alloc\src\collections\vec_deque\mod.rs:1489 pub fn retain_back(&mut self, len: usize) {
+1.95 alloc\src\collections\vec_deque\mod.rs:2313 pub fn push_front_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\collections\vec_deque\mod.rs:2356 pub fn push_back_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\collections\vec_deque\mod.rs:2563 pub fn insert_mut(&mut self, index: usize, value: T) -> &mut T {
+1.92 alloc\src\collections\btree\map\entry.rs:447 pub fn insert_entry(mut self, value: V) -> OccupiedEntry<'a, K, V, A> {
+1.94 std\src\sync\lazy_lock.rs:177 pub fn force_mut(this: &mut LazyLock<T, F>) -> &mut T {
+1.94 std\src\sync\lazy_lock.rs:283 pub fn get_mut(this: &mut LazyLock<T, F>) -> Option<&mut T> {
+1.94 std\src\sync\lazy_lock.rs:311 pub fn get(this: &LazyLock<T, F>) -> Option<&T> {
+1.92 std\src\sync\poison\rwlock.rs:883 pub fn downgrade(s: Self) -> RwLockReadGuard<'rwlock, T> {

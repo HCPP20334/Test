@@ -1,0 +1,13 @@
+error[E0499]: cannot borrow `v` as mutable more than once at a time
+ --> src\main.rs:5:50
+  |
+5 |     if let Some(r) = v.as_mut() && let Some(s) = v.as_mut() {
+  |                      -                           ^ second mutable borrow occurs here
+  |                      |
+  |                      first mutable borrow occurs here
+6 |         **r = 2;
+  |         ------- first borrow later used here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.

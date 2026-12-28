@@ -1,0 +1,14 @@
+cargo : 
+строка:1 знак:147
++ ... ore-leaks'; cargo +nightly miri run --quiet --bin tmp_btree_split_pan ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+thread 'main' (1) panicked at src\bin\tmp_btree_split_panic.rs:16:40:
+comparator panic at call 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have a
+n effect
+caught_err=true map.len=100
+done

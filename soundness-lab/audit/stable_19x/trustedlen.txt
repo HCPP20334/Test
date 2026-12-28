@@ -1,0 +1,71 @@
+alloc\src\boxed\iter.rs:320: unsafe impl<T, const N: usize, A: Allocator> TrustedLen for BoxedArrayIntoIter<T, N, A> {}
+alloc\src\collections\binary_heap\mod.rs:1823: unsafe impl<T: Ord, A: Allocator> TrustedLen for IntoIterSorted<T, A> {}
+alloc\src\collections\binary_heap\mod.rs:1949: unsafe impl<T: Ord, A: Allocator> TrustedLen for DrainSorted<'_, T, A> {}
+alloc\src\collections\btree\map.rs:1790: unsafe impl<K, V> TrustedLen for Iter<'_, K, V> {}
+alloc\src\collections\btree\map.rs:1865: unsafe impl<K, V> TrustedLen for IterMut<'_, K, V> {}
+alloc\src\collections\btree\map.rs:1989: unsafe impl<K, V, A: Allocator + Clone> TrustedLen for IntoIter<K, V, A> {}
+alloc\src\collections\btree\map.rs:2040: unsafe impl<K, V> TrustedLen for Keys<'_, K, V> {}
+alloc\src\collections\btree\map.rs:2098: unsafe impl<K, V> TrustedLen for Values<'_, K, V> {}
+alloc\src\collections\btree\map.rs:2343: unsafe impl<K, V> TrustedLen for ValuesMut<'_, K, V> {}
+alloc\src\collections\btree\map.rs:2408: unsafe impl<K, V, A: Allocator + Clone> TrustedLen for IntoKeys<K, V, A> {}
+alloc\src\collections\btree\map.rs:2462: unsafe impl<K, V, A: Allocator + Clone> TrustedLen for IntoValues<K, V, A> {}
+alloc\src\collections\btree\set.rs:1807: unsafe impl<T> TrustedLen for Iter<'_, T> {}
+alloc\src\collections\btree\set.rs:1854: unsafe impl<T, A: Allocator + Clone> TrustedLen for IntoIter<T, A> {}
+alloc\src\collections\vec_deque\into_iter.rs:261: unsafe impl<T, A: Allocator> TrustedLen for IntoIter<T, A> {}
+alloc\src\collections\vec_deque\iter.rs:222: unsafe impl<T> TrustedLen for Iter<'_, T> {}
+alloc\src\collections\vec_deque\iter_mut.rs:286: unsafe impl<T> TrustedLen for IterMut<'_, T> {}
+alloc\src\vec\drain.rs:249: unsafe impl<T, A: Allocator> TrustedLen for Drain<'_, T, A> {}
+alloc\src\vec\into_iter.rs:532: unsafe impl<T, A: Allocator> TrustedLen for IntoIter<T, A> {}
+alloctests\tests\arc.rs:205: unsafe impl TrustedLen for Iter {}
+alloctests\tests\rc.rs:202: unsafe impl TrustedLen for Iter {}
+core\src\option.rs:2518: unsafe impl<A> TrustedLen for Item<A> {}
+core\src\option.rs:2560: unsafe impl<A> TrustedLen for Iter<'_, A> {}
+core\src\option.rs:2609: unsafe impl<A> TrustedLen for IterMut<'_, A> {}
+core\src\option.rs:2653: const unsafe impl<A> TrustedLen for IntoIter<A> {}
+core\src\option.rs:2782: unsafe impl<A: TrustedLen> TrustedLen for OptionFlatten<A> {}
+core\src\result.rs:2013: unsafe impl<A> TrustedLen for Iter<'_, A> {}
+core\src\result.rs:2062: unsafe impl<A> TrustedLen for IterMut<'_, A> {}
+core\src\result.rs:2108: unsafe impl<A> TrustedLen for IntoIter<A> {}
+core\src\array\iter.rs:366: unsafe impl<T, const N: usize> TrustedLen for IntoIter<T, N> {}
+core\src\char\mod.rs:453: unsafe impl TrustedLen for $ITER_NAME {}
+core\src\char\mod.rs:623: unsafe impl TrustedLen for CaseMappingIter {}
+core\src\iter\range.rs:1350: unsafe impl<A: TrustedStep> TrustedLen for ops::Range<A> {}
+core\src\iter\range.rs:1380: unsafe impl<A: TrustedStep> TrustedLen for ops::RangeFrom<A> {}
+core\src\iter\range.rs:1661: unsafe impl<A: TrustedStep> TrustedLen for ops::RangeInclusive<A> {}
+core\src\iter\adapters\chain.rs:300: unsafe impl<A, B> TrustedLen for Chain<A, B>
+core\src\iter\adapters\cloned.rs:138: unsafe impl<'a, I, T: 'a> TrustedLen for Cloned<I>
+core\src\iter\adapters\copied.rs:180: unsafe impl<'a, I, T: 'a> TrustedLen for Copied<I>
+core\src\iter\adapters\enumerate.rs:283: unsafe impl<I> TrustedLen for Enumerate<I> where I: TrustedLen {}
+core\src\iter\adapters\flatten.rs:151: unsafe impl<I, U, F> TrustedLen for FlatMap<I, U, F>
+core\src\iter\adapters\flatten.rs:313: unsafe impl<I> TrustedLen for Flatten<I>
+core\src\iter\adapters\fuse.rs:237: unsafe impl<I> TrustedLen for Fuse<I> where I: TrustedLen {}
+core\src\iter\adapters\map.rs:190: unsafe impl<B, I, F> TrustedLen for Map<I, F>
+core\src\iter\adapters\peekable.rs:462: unsafe impl<I> TrustedLen for Peekable<I> where I: TrustedLen {}
+core\src\iter\adapters\rev.rs:157: unsafe impl<I> TrustedLen for Rev<I> where I: TrustedLen + DoubleEndedIterator {}
+core\src\iter\adapters\skip.rs:289: unsafe impl<I> TrustedLen for Skip<I> where I: Iterator + TrustedRandomAccess {}
+core\src\iter\adapters\step_by.rs:150: unsafe impl<I> TrustedLen for StepBy<I> where I: Iterator + TrustedRandomAccess {}
+core\src\iter\adapters\take.rs:263: unsafe impl<I: TrustedLen> TrustedLen for Take<I> {}
+core\src\iter\adapters\zip.rs:446: unsafe impl<A, B> TrustedLen for Zip<A, B>
+core\src\iter\sources\empty.rs:67: unsafe impl<T> TrustedLen for Empty<T> {}
+core\src\iter\sources\once.rs:98: unsafe impl<T> TrustedLen for Once<T> {}
+core\src\iter\sources\once_with.rs:121: unsafe impl<A, F: FnOnce() -> A> TrustedLen for OnceWith<F> {}
+core\src\iter\sources\repeat.rs:150: unsafe impl<A: Clone> TrustedLen for Repeat<A> {}
+core\src\iter\sources\repeat_n.rs:213: unsafe impl<A: Clone> TrustedLen for RepeatN<A> {}
+core\src\iter\sources\repeat_with.rs:122: unsafe impl<A, F: FnMut() -> A> TrustedLen for RepeatWith<F> {}
+core\src\iter\traits\marker.rs:71: unsafe impl<I: TrustedLen + ?Sized> TrustedLen for &mut I {}
+core\src\ops\index_range.rs:226: unsafe impl TrustedLen for IndexRange {}
+core\src\range\iter.rs:154: unsafe impl<A: TrustedStep> TrustedLen for RangeIter<A> {}
+core\src\range\iter.rs:277: unsafe impl<A: TrustedStep> TrustedLen for RangeInclusiveIter<A> {}
+core\src\range\iter.rs:433: unsafe impl<A: TrustedStep> TrustedLen for RangeFromIter<A> {}
+core\src\slice\iter.rs:1439: unsafe impl<T> TrustedLen for Windows<'_, T> {}
+core\src\slice\iter.rs:1619: unsafe impl<T> TrustedLen for Chunks<'_, T> {}
+core\src\slice\iter.rs:1795: unsafe impl<T> TrustedLen for ChunksMut<'_, T> {}
+core\src\slice\iter.rs:1974: unsafe impl<T> TrustedLen for ChunksExact<'_, T> {}
+core\src\slice\iter.rs:2137: unsafe impl<T> TrustedLen for ChunksExactMut<'_, T> {}
+core\src\slice\iter.rs:2270: unsafe impl<T, const N: usize> TrustedLen for ArrayWindows<'_, T, N> {}
+core\src\slice\iter.rs:2434: unsafe impl<T> TrustedLen for RChunks<'_, T> {}
+core\src\slice\iter.rs:2605: unsafe impl<T> TrustedLen for RChunksMut<'_, T> {}
+core\src\slice\iter.rs:2791: unsafe impl<T> TrustedLen for RChunksExact<'_, T> {}
+core\src\slice\iter.rs:2964: unsafe impl<T> TrustedLen for RChunksExactMut<'_, T> {}
+core\src\slice\iter\macros.rs:477: unsafe impl<T> TrustedLen for $name<'_, T> {}
+core\src\str\iter.rs:401: unsafe impl TrustedLen for Bytes<'_> {}

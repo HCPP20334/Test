@@ -1,0 +1,2658 @@
+[
+  {
+    "crate": "core",
+    "file": "core\\src\\bool.rs",
+    "line": 99,
+    "since": "1.98",
+    "sig": "pub const fn ok_or<E: [const] Destruct>(self, err: E) -> Result<(), E> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\bool.rs",
+    "line": 126,
+    "since": "1.98",
+    "sig": "pub const fn ok_or_else<E, F: [const] FnOnce() -> E + [const] Destruct>(",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell.rs",
+    "line": 696,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsRef<[Cell<T>; N]> for Cell<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell.rs",
+    "line": 704,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsRef<[Cell<T>]> for Cell<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell.rs",
+    "line": 712,
+    "since": "1.95",
+    "sig": "impl<T> AsRef<[Cell<T>]> for Cell<[T]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell.rs",
+    "line": 755,
+    "since": "1.91",
+    "sig": "pub const fn as_array_of_cells(&self) -> &[Cell<T>; N] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\hint.rs",
+    "line": 784,
+    "since": "1.95",
+    "sig": "pub const fn cold_path() {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\option.rs",
+    "line": 1298,
+    "since": "1.98",
+    "sig": "pub const fn map_or_default<U, F>(self, f: F) -> U",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 68,
+    "since": "1.96",
+    "sig": "pub struct Range<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 78,
+    "since": "1.96",
+    "sig": "impl<Idx: fmt::Debug> fmt::Debug for Range<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 104,
+    "since": "1.96",
+    "sig": "pub fn iter(&self) -> RangeIter<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 133,
+    "since": "1.96",
+    "sig": "pub const fn contains<U>(&self, item: &U) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 165,
+    "since": "1.96",
+    "sig": "pub const fn is_empty(&self) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 176,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 193,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 213,
+    "since": "1.96",
+    "sig": "fn from(value: Range<T>) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 221,
+    "since": "1.96",
+    "sig": "fn from(value: legacy::Range<T>) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 247,
+    "since": "1.95",
+    "sig": "pub struct RangeInclusive<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 257,
+    "since": "1.95",
+    "sig": "impl<Idx: fmt::Debug> fmt::Debug for RangeInclusive<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 291,
+    "since": "1.95",
+    "sig": "pub const fn contains<U>(&self, item: &U) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 323,
+    "since": "1.95",
+    "sig": "pub const fn is_empty(&self) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 348,
+    "since": "1.95",
+    "sig": "pub fn iter(&self) -> RangeInclusiveIter<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 356,
+    "since": "1.95",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 373,
+    "since": "1.95",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 385,
+    "since": "1.95",
+    "sig": "fn into_bounds(self) -> (Bound<T>, Bound<T>) {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 394,
+    "since": "1.95",
+    "sig": "fn from(value: RangeInclusive<T>) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 484,
+    "since": "1.96",
+    "sig": "pub struct RangeFrom<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 491,
+    "since": "1.96",
+    "sig": "impl<Idx: fmt::Debug> fmt::Debug for RangeFrom<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 516,
+    "since": "1.96",
+    "sig": "pub fn iter(&self) -> RangeFromIter<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 540,
+    "since": "1.96",
+    "sig": "pub const fn contains<U>(&self, item: &U) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 552,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 569,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 600,
+    "since": "1.96",
+    "sig": "fn from(value: RangeFrom<T>) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 608,
+    "since": "1.96",
+    "sig": "fn from(value: legacy::RangeFrom<T>) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 659,
+    "since": "1.96",
+    "sig": "pub struct RangeToInclusive<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 666,
+    "since": "1.96",
+    "sig": "impl<Idx: fmt::Debug> fmt::Debug for RangeToInclusive<Idx> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 691,
+    "since": "1.96",
+    "sig": "pub const fn contains<U>(&self, item: &U) -> bool",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 701,
+    "since": "1.96",
+    "sig": "impl<T> From<legacy::RangeToInclusive<T>> for RangeToInclusive<T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 707,
+    "since": "1.96",
+    "sig": "impl<T> From<RangeToInclusive<T>> for legacy::RangeToInclusive<T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 719,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range.rs",
+    "line": 730,
+    "since": "1.96",
+    "sig": "fn start_bound(&self) -> Bound<&T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\result.rs",
+    "line": 927,
+    "since": "1.98",
+    "sig": "pub const fn map_or_default<U, F>(self, f: F) -> U",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\time.rs",
+    "line": 334,
+    "since": "1.93",
+    "sig": "pub const fn from_nanos_u128(nanos: u128) -> Duration {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\time.rs",
+    "line": 422,
+    "since": "1.91",
+    "sig": "pub const fn from_hours(hours: u64) -> Duration {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\time.rs",
+    "line": 450,
+    "since": "1.91",
+    "sig": "pub const fn from_mins(mins: u64) -> Duration {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\wtf8.rs",
+    "line": 611,
+    "since": "1.92",
+    "sig": "impl fmt::Debug for EncodeWide<'_> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 259,
+    "since": "1.99",
+    "sig": "pub const unsafe fn for_value_raw<T: ?Sized>(val: *const T) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 276,
+    "since": "1.95",
+    "sig": "pub const fn dangling_ptr(&self) -> NonNull<u8> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 435,
+    "since": "1.95",
+    "sig": "pub const fn repeat(&self, n: usize) -> Result<(Self, usize), LayoutError> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 532,
+    "since": "1.95",
+    "sig": "pub const fn repeat_packed(&self, n: usize) -> Result<Self, LayoutError> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 550,
+    "since": "1.95",
+    "sig": "pub const fn extend_packed(&self, next: Self) -> Result<Self, LayoutError> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\array\\iter.rs",
+    "line": 38,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize> !Iterator for [T; N] {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\array\\mod.rs",
+    "line": 54,
+    "since": "1.91",
+    "sig": "pub fn repeat<T: Clone, const N: usize>(val: T) -> [T; N] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 179,
+    "since": "1.94",
+    "sig": "pub fn force_mut(this: &mut LazyCell<T, F>) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 277,
+    "since": "1.94",
+    "sig": "pub fn get_mut(this: &mut LazyCell<T, F>) -> Option<&mut T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 301,
+    "since": "1.94",
+    "sig": "pub fn get(this: &LazyCell<T, F>) -> Option<&T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 371,
+    "since": "1.96",
+    "sig": "impl<T, F> From<T> for LazyCell<T, F> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\c_str.rs",
+    "line": 671,
+    "since": "1.90",
+    "sig": "impl PartialEq<&Self> for CStr {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\c_str.rs",
+    "line": 726,
+    "since": "1.96",
+    "sig": "impl ops::Index<range::RangeFrom<usize>> for CStr {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\va_list.rs",
+    "line": 226,
+    "since": "1.99",
+    "sig": "pub struct VaList<'a> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\va_list.rs",
+    "line": 232,
+    "since": "1.99",
+    "sig": "impl fmt::Debug for VaList<'_> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\va_list.rs",
+    "line": 253,
+    "since": "1.99",
+    "sig": "fn clone(&self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\va_list.rs",
+    "line": 269,
+    "since": "1.99",
+    "sig": "fn drop(&mut self) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ffi\\va_list.rs",
+    "line": 479,
+    "since": "1.99",
+    "sig": "pub const unsafe fn next_arg<T: VaArgSafe>(&mut self) -> T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\builders.rs",
+    "line": 1260,
+    "since": "1.93",
+    "sig": "pub const fn from_fn<F: Fn(&mut fmt::Formatter<'_>) -> fmt::Result>(f: F) -> FromFn<F> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\builders.rs",
+    "line": 1268,
+    "since": "1.93",
+    "sig": "pub struct FromFn<F>(F);",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\builders.rs",
+    "line": 1271,
+    "since": "1.93",
+    "sig": "impl<F> fmt::Debug for FromFn<F>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\builders.rs",
+    "line": 1281,
+    "since": "1.93",
+    "sig": "impl<F> fmt::Display for FromFn<F>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 276,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 320,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 764,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 796,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 18,
+    "since": "1.98",
+    "sig": "impl NumBufferTrait for $signed {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 24,
+    "since": "1.98",
+    "sig": "impl NumBufferTrait for $unsigned {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 59,
+    "since": "1.98",
+    "sig": "pub struct NumBuffer<T: NumBufferTrait> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 65,
+    "since": "1.98",
+    "sig": "impl<T: NumBufferTrait> core::fmt::Debug for NumBuffer<T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 72,
+    "since": "1.98",
+    "sig": "impl<T: NumBufferTrait> NumBuffer<T> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num_buffer.rs",
+    "line": 76,
+    "since": "1.98",
+    "sig": "pub const fn new() -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1163,
+    "since": "1.93",
+    "sig": "pub const fn write_copy_of_slice(&mut self, src: &[T]) -> &mut [T]",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1223,
+    "since": "1.93",
+    "sig": "pub fn write_clone_of_slice(&mut self, src: &[T]) -> &mut [T]",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1554,
+    "since": "1.93",
+    "sig": "pub const unsafe fn assume_init_drop(&mut self)",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1576,
+    "since": "1.93",
+    "sig": "pub const unsafe fn assume_init_ref(&self) -> &[T] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1595,
+    "since": "1.93",
+    "sig": "pub const unsafe fn assume_init_mut(&mut self) -> &mut [T] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1622,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> From<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1630,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsRef<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1639,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsRef<[MaybeUninit<T>]> for MaybeUninit<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1647,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsMut<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1656,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> AsMut<[MaybeUninit<T>]> for MaybeUninit<[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1664,
+    "since": "1.95",
+    "sig": "impl<T, const N: usize> From<MaybeUninit<[T; N]>> for [MaybeUninit<T>; N] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\mod.rs",
+    "line": 466,
+    "since": "1.99",
+    "sig": "pub const unsafe fn size_of_val_raw<T: ?Sized>(val: *const T) -> usize {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\mod.rs",
+    "line": 640,
+    "since": "1.99",
+    "sig": "pub const unsafe fn align_of_val_raw<T: ?Sized>(val: *const T) -> usize {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\net\\ip_addr.rs",
+    "line": 686,
+    "since": "1.91",
+    "sig": "pub const fn from_octets(octets: [u8; 4]) -> Ipv4Addr {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\net\\ip_addr.rs",
+    "line": 1536,
+    "since": "1.91",
+    "sig": "pub const fn from_segments(segments: [u16; 8]) -> Ipv6Addr {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\net\\ip_addr.rs",
+    "line": 2110,
+    "since": "1.91",
+    "sig": "pub const fn from_octets(octets: [u8; 16]) -> Ipv6Addr {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f32.rs",
+    "line": 1739,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_add(self, rhs: f32) -> f32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f32.rs",
+    "line": 1750,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_sub(self, rhs: f32) -> f32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f32.rs",
+    "line": 1761,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_mul(self, rhs: f32) -> f32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f32.rs",
+    "line": 1772,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_div(self, rhs: f32) -> f32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f32.rs",
+    "line": 1783,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_rem(self, rhs: f32) -> f32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f64.rs",
+    "line": 1719,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_add(self, rhs: f64) -> f64 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f64.rs",
+    "line": 1730,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_sub(self, rhs: f64) -> f64 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f64.rs",
+    "line": 1741,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_mul(self, rhs: f64) -> f64 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f64.rs",
+    "line": 1752,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_div(self, rhs: f64) -> f64 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\f64.rs",
+    "line": 1763,
+    "since": "1.98",
+    "sig": "pub const fn algebraic_rem(self, rhs: f64) -> f64 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 186,
+    "since": "1.97",
+    "sig": "pub const fn isolate_highest_one(self) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 206,
+    "since": "1.97",
+    "sig": "pub const fn isolate_lowest_one(self) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 229,
+    "since": "1.97",
+    "sig": "pub const fn highest_one(self) -> Option<u32> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 249,
+    "since": "1.97",
+    "sig": "pub const fn lowest_one(self) -> Option<u32> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 625,
+    "since": "1.91",
+    "sig": "pub const fn strict_add(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 715,
+    "since": "1.91",
+    "sig": "pub const fn strict_add_unsigned(self, rhs: $UnsignedT) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 765,
+    "since": "1.91",
+    "sig": "pub const fn strict_sub(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 855,
+    "since": "1.91",
+    "sig": "pub const fn strict_sub_unsigned(self, rhs: $UnsignedT) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 905,
+    "since": "1.91",
+    "sig": "pub const fn strict_mul(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1015,
+    "since": "1.91",
+    "sig": "pub const fn strict_div(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1085,
+    "since": "1.91",
+    "sig": "pub const fn strict_div_euclid(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1257,
+    "since": "1.91",
+    "sig": "pub const fn strict_rem(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1323,
+    "since": "1.91",
+    "sig": "pub const fn strict_rem_euclid(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1361,
+    "since": "1.93",
+    "sig": "pub const unsafe fn unchecked_neg(self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1401,
+    "since": "1.91",
+    "sig": "pub const fn strict_neg(self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1457,
+    "since": "1.91",
+    "sig": "pub const fn strict_shl(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1478,
+    "since": "1.93",
+    "sig": "pub const unsafe fn unchecked_shl(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1636,
+    "since": "1.91",
+    "sig": "pub const fn strict_shr(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1657,
+    "since": "1.93",
+    "sig": "pub const unsafe fn unchecked_shr(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1816,
+    "since": "1.91",
+    "sig": "pub const fn strict_abs(self) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\int_macros.rs",
+    "line": 1914,
+    "since": "1.91",
+    "sig": "pub const fn strict_pow(self, exp: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 652,
+    "since": "1.97",
+    "sig": "pub const fn isolate_highest_one(self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 684,
+    "since": "1.97",
+    "sig": "pub const fn isolate_lowest_one(self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 722,
+    "since": "1.97",
+    "sig": "pub const fn highest_one(self) -> u32 {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 745,
+    "since": "1.97",
+    "sig": "pub const fn lowest_one(self) -> u32 {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 1409,
+    "since": "1.98",
+    "sig": "pub const fn from_str_radix(src: &str, radix: u32) -> Result<Self, ParseIntError> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 1563,
+    "since": "1.92",
+    "sig": "pub const fn div_ceil(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\nonzero.rs",
+    "line": 1976,
+    "since": "1.97",
+    "sig": "pub const fn bit_width(self) -> NonZero<u32> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 245,
+    "since": "1.97",
+    "sig": "pub const fn bit_width(self) -> u32 {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 265,
+    "since": "1.97",
+    "sig": "pub const fn isolate_highest_one(self) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 285,
+    "since": "1.97",
+    "sig": "pub const fn isolate_lowest_one(self) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 307,
+    "since": "1.97",
+    "sig": "pub const fn highest_one(self) -> Option<u32> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 330,
+    "since": "1.97",
+    "sig": "pub const fn lowest_one(self) -> Option<u32> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 972,
+    "since": "1.91",
+    "sig": "pub const fn strict_add(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1067,
+    "since": "1.91",
+    "sig": "pub const fn strict_add_signed(self, rhs: $SignedT) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1126,
+    "since": "1.91",
+    "sig": "pub const fn strict_sub(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1211,
+    "since": "1.90",
+    "sig": "pub const fn checked_sub_signed(self, rhs: $SignedT) -> Option<Self> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1251,
+    "since": "1.91",
+    "sig": "pub const fn strict_sub_signed(self, rhs: $SignedT) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1304,
+    "since": "1.91",
+    "sig": "pub const fn checked_signed_diff(self, rhs: Self) -> Option<$SignedT> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1360,
+    "since": "1.91",
+    "sig": "pub const fn strict_mul(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1456,
+    "since": "1.91",
+    "sig": "pub const fn strict_div(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1510,
+    "since": "1.91",
+    "sig": "pub const fn strict_div_euclid(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1656,
+    "since": "1.91",
+    "sig": "pub const fn strict_rem(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 1712,
+    "since": "1.91",
+    "sig": "pub const fn strict_rem_euclid(self, rhs: Self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2008,
+    "since": "1.91",
+    "sig": "pub const fn strict_neg(self) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2064,
+    "since": "1.91",
+    "sig": "pub const fn strict_shl(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2085,
+    "since": "1.93",
+    "sig": "pub const unsafe fn unchecked_shl(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2249,
+    "since": "1.91",
+    "sig": "pub const fn strict_shr(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2270,
+    "since": "1.93",
+    "sig": "pub const unsafe fn unchecked_shr(self, rhs: u32) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2474,
+    "since": "1.91",
+    "sig": "pub const fn strict_pow(self, exp: u32) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2558,
+    "since": "1.90",
+    "sig": "pub const fn saturating_sub_signed(self, rhs: $SignedT) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 2707,
+    "since": "1.90",
+    "sig": "pub const fn wrapping_sub_signed(self, rhs: $SignedT) -> Self {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 3034,
+    "since": "1.91",
+    "sig": "pub const fn carrying_add(self, rhs: Self, carry: bool) -> (Self, bool) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 3126,
+    "since": "1.91",
+    "sig": "pub const fn borrowing_sub(self, rhs: Self, borrow: bool) -> (Self, bool) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 3156,
+    "since": "1.90",
+    "sig": "pub const fn overflowing_sub_signed(self, rhs: $SignedT) -> (Self, bool) {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 3296,
+    "since": "1.91",
+    "sig": "pub const fn carrying_mul(self, rhs: Self, carry: Self) -> (Self, Self) {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\num\\uint_macros.rs",
+    "line": 3362,
+    "since": "1.91",
+    "sig": "pub const fn carrying_mul_add(self, rhs: Self, carry: Self, add: Self) -> (Self, Self) {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ops\\control_flow.rs",
+    "line": 268,
+    "since": "1.96",
+    "sig": "pub const fn break_ok(self) -> Result<B, C> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ops\\control_flow.rs",
+    "line": 380,
+    "since": "1.96",
+    "sig": "pub const fn continue_ok(self) -> Result<C, B> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\panic\\location.rs",
+    "line": 233,
+    "since": "1.92",
+    "sig": "pub const fn file_as_c_str(&self) -> &'a CStr {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\panic\\unwind_safe.rs",
+    "line": 321,
+    "since": "1.96",
+    "sig": "impl<T> From<T> for AssertUnwindSafe<T>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ptr\\const_ptr.rs",
+    "line": 298,
+    "since": "1.95",
+    "sig": "pub const unsafe fn as_ref_unchecked<'a>(self) -> &'a T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ptr\\const_ptr.rs",
+    "line": 1489,
+    "since": "1.93",
+    "sig": "pub const fn as_array<const N: usize>(self) -> Option<*const [T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ptr\\mut_ptr.rs",
+    "line": 295,
+    "since": "1.95",
+    "sig": "pub const unsafe fn as_ref_unchecked<'a>(self) -> &'a T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ptr\\mut_ptr.rs",
+    "line": 622,
+    "since": "1.95",
+    "sig": "pub const unsafe fn as_mut_unchecked<'a>(self) -> &'a mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\ptr\\mut_ptr.rs",
+    "line": 1750,
+    "since": "1.93",
+    "sig": "pub const fn as_mut_array<const N: usize>(self) -> Option<*mut [T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 11,
+    "since": "1.96",
+    "sig": "pub struct RangeIter<A>(pub(crate) legacy::Range<A>);",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 68,
+    "since": "1.96",
+    "sig": "impl<A: Step> Iterator for RangeIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 136,
+    "since": "1.96",
+    "sig": "impl<A: Step> DoubleEndedIterator for RangeIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 157,
+    "since": "1.96",
+    "sig": "impl<A: Step> FusedIterator for RangeIter<A> {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 160,
+    "since": "1.96",
+    "sig": "impl<A: Step> IntoIterator for Range<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 172,
+    "since": "1.95",
+    "sig": "pub struct RangeInclusiveIter<A>(legacy::RangeInclusive<A>);",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 203,
+    "since": "1.95",
+    "sig": "impl<A: Step> Iterator for RangeInclusiveIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 259,
+    "since": "1.95",
+    "sig": "impl<A: Step> DoubleEndedIterator for RangeInclusiveIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 280,
+    "since": "1.95",
+    "sig": "impl<A: Step> FusedIterator for RangeInclusiveIter<A> {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 283,
+    "since": "1.95",
+    "sig": "impl<A: Step> IntoIterator for RangeInclusive<A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 303,
+    "since": "1.96",
+    "sig": "impl ExactSizeIterator for RangeIter<$t> { }",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 310,
+    "since": "1.95",
+    "sig": "impl ExactSizeIterator for RangeInclusiveIter<$t> { }",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 327,
+    "since": "1.96",
+    "sig": "pub struct RangeFromIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 365,
+    "since": "1.96",
+    "sig": "impl<A: Step> Iterator for RangeFromIter<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 436,
+    "since": "1.96",
+    "sig": "impl<A: Step> FusedIterator for RangeFromIter<A> {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\range\\iter.rs",
+    "line": 439,
+    "since": "1.96",
+    "sig": "impl<A: Step> IntoIterator for RangeFrom<A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\index.rs",
+    "line": 438,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &[T]) -> Option<&[T]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\index.rs",
+    "line": 574,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &[T]) -> Option<&[T]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\index.rs",
+    "line": 715,
+    "since": "1.95",
+    "sig": "fn get(self, slice: &[T]) -> Option<&[T]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\index.rs",
+    "line": 797,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &[T]) -> Option<&[T]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2179,
+    "since": "1.94",
+    "sig": "pub struct ArrayWindows<'a, T: 'a, const N: usize> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2192,
+    "since": "1.94",
+    "sig": "impl<T, const N: usize> Clone for ArrayWindows<'_, T, N> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2199,
+    "since": "1.94",
+    "sig": "impl<'a, T, const N: usize> Iterator for ArrayWindows<'a, T, N> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2244,
+    "since": "1.94",
+    "sig": "impl<'a, T, const N: usize> DoubleEndedIterator for ArrayWindows<'a, T, N> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2263,
+    "since": "1.94",
+    "sig": "impl<T, const N: usize> ExactSizeIterator for ArrayWindows<'_, T, N> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\iter.rs",
+    "line": 2273,
+    "since": "1.94",
+    "sig": "impl<T, const N: usize> FusedIterator for ArrayWindows<'_, T, N> {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 853,
+    "since": "1.93",
+    "sig": "pub const fn as_array<const N: usize>(&self) -> Option<&[T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 872,
+    "since": "1.93",
+    "sig": "pub const fn as_mut_array<const N: usize>(&mut self) -> Option<&mut [T; N]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 1653,
+    "since": "1.94",
+    "sig": "pub const fn array_windows<#[rustc_panics_when_zero] const N: usize>(",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 2769,
+    "since": "1.98",
+    "sig": "pub fn strip_circumfix<S, P>(&self, prefix: &P, suffix: &S) -> Option<&[T]>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 5282,
+    "since": "1.94",
+    "sig": "pub fn element_offset(&self, element: &T) -> Option<usize> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 5336,
+    "since": "1.98",
+    "sig": "pub fn subslice_range(&self, subslice: &[T]) -> Option<core::range::Range<usize>> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\mod.rs",
+    "line": 424,
+    "since": "1.91",
+    "sig": "pub const fn floor_char_boundary(&self, index: usize) -> usize {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\mod.rs",
+    "line": 481,
+    "since": "1.91",
+    "sig": "pub const fn ceil_char_boundary(&self, index: usize) -> usize {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\mod.rs",
+    "line": 2524,
+    "since": "1.98",
+    "sig": "pub fn strip_circumfix<P: Pattern, S: Pattern>(&self, prefix: P, suffix: S) -> Option<&str>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\mod.rs",
+    "line": 3275,
+    "since": "1.98",
+    "sig": "pub fn substr_range(&self, substr: &str) -> Option<Range<usize>> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\traits.rs",
+    "line": 261,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &str) -> Option<&Self::Output> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\traits.rs",
+    "line": 548,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &str) -> Option<&Self::Output> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\traits.rs",
+    "line": 678,
+    "since": "1.95",
+    "sig": "fn get(self, slice: &str) -> Option<&Self::Output> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\traits.rs",
+    "line": 770,
+    "since": "1.96",
+    "sig": "fn get(self, slice: &str) -> Option<&Self::Output> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 647,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut bool) -> &mut Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 682,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [bool] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 707,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [bool]) -> &mut [Self] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1420,
+    "since": "1.95",
+    "sig": "pub fn try_update(",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1483,
+    "since": "1.95",
+    "sig": "pub fn update(",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1630,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut *mut T) -> &mut Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1674,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [*mut T] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1709,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [*mut T]) -> &mut [Self] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2109,
+    "since": "1.95",
+    "sig": "pub fn try_update(",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2177,
+    "since": "1.95",
+    "sig": "pub fn update(",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2229,
+    "since": "1.91",
+    "sig": "pub fn fetch_ptr_add(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2274,
+    "since": "1.91",
+    "sig": "pub fn fetch_ptr_sub(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2309,
+    "since": "1.91",
+    "sig": "pub fn fetch_byte_add(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2345,
+    "since": "1.91",
+    "sig": "pub fn fetch_byte_sub(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2396,
+    "since": "1.91",
+    "sig": "pub fn fetch_or(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2446,
+    "since": "1.91",
+    "sig": "pub fn fetch_and(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2494,
+    "since": "1.91",
+    "sig": "pub fn fetch_xor(&self, val: usize, order: Ordering) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2782,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut $int_type) -> &mut Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2823,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [$int_type] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2859,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [$int_type]) -> &mut [Self] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 3474,
+    "since": "1.95",
+    "sig": "pub fn try_update(",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 3541,
+    "since": "1.95",
+    "sig": "pub fn update(",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\adapters\\chain.rs",
+    "line": 64,
+    "since": "1.91",
+    "sig": "pub fn chain<A, B>(a: A, b: B) -> Chain<A::IntoIter, B::IntoIter>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\adapters\\peekable.rs",
+    "line": 410,
+    "since": "1.94",
+    "sig": "pub fn next_if_map<R>(&mut self, f: impl FnOnce(I::Item) -> Result<R, I::Item>) -> Option<R> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\adapters\\peekable.rs",
+    "line": 447,
+    "since": "1.94",
+    "sig": "pub fn next_if_map_mut<R>(&mut self, f: impl FnOnce(&mut I::Item) -> Option<R>) -> Option<R> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\adapters\\step_by.rs",
+    "line": 142,
+    "since": "1.99",
+    "sig": "impl<I> FusedIterator for StepBy<I> where I: FusedIterator {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\sources\\repeat_n.rs",
+    "line": 108,
+    "since": "1.97",
+    "sig": "impl<A> Default for RepeatN<A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\iter\\traits\\accum.rs",
+    "line": 161,
+    "since": "1.91",
+    "sig": "impl Sum for $a {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 345,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed() -> Box<mem::MaybeUninit<T>> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 944,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Box<[mem::MaybeUninit<T>]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 1380,
+    "since": "1.99",
+    "sig": "pub unsafe fn from_non_null(ptr: NonNull<T>) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 1495,
+    "since": "1.99",
+    "sig": "pub fn into_non_null(b: Self) -> NonNull<T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 1784,
+    "since": "1.98",
+    "sig": "pub fn as_mut_ptr(b: &mut Self) -> *mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 1833,
+    "since": "1.98",
+    "sig": "pub fn as_ptr(b: &Self) -> *const T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 2056,
+    "since": "1.91",
+    "sig": "impl<T> Default for Pin<Box<T>>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\rc.rs",
+    "line": 546,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed() -> Rc<mem::MaybeUninit<T>> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\rc.rs",
+    "line": 1160,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Rc<[mem::MaybeUninit<T>]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\rc.rs",
+    "line": 2594,
+    "since": "1.91",
+    "sig": "impl<T> Default for Pin<Rc<T>>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 691,
+    "since": "1.99",
+    "sig": "pub fn from_utf8_lossy_owned(v: Vec<u8>) -> String {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 789,
+    "since": "1.98",
+    "sig": "pub fn from_utf16le(v: &[u8]) -> Result<String, FromUtf16Error> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 827,
+    "since": "1.98",
+    "sig": "pub fn from_utf16le_lossy(v: &[u8]) -> String {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 862,
+    "since": "1.98",
+    "sig": "pub fn from_utf16be(v: &[u8]) -> Result<String, FromUtf16Error> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 900,
+    "since": "1.98",
+    "sig": "pub fn from_utf16be_lossy(v: &[u8]) -> String {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 941,
+    "since": "1.93",
+    "sig": "pub fn into_raw_parts(self) -> (*mut u8, usize, usize) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 2283,
+    "since": "1.99",
+    "sig": "pub fn into_utf8_lossy(self) -> String {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\sync.rs",
+    "line": 561,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed() -> Arc<mem::MaybeUninit<T>> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\sync.rs",
+    "line": 1315,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Arc<[mem::MaybeUninit<T>]> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\sync.rs",
+    "line": 3893,
+    "since": "1.91",
+    "sig": "impl<T> Default for Pin<Arc<T>>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 200,
+    "since": "1.99",
+    "sig": "impl<I, const N: usize, A: Allocator> !Iterator for Box<[I; N], A> {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 205,
+    "since": "1.99",
+    "sig": "impl<'a, const N: usize, I, A: Allocator> !Iterator for &'a Box<[I; N], A> {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 210,
+    "since": "1.99",
+    "sig": "impl<'a, const N: usize, I, A: Allocator> !Iterator for &'a mut Box<[I; N], A> {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 213,
+    "since": "1.99",
+    "sig": "impl<'a, T, const N: usize, A: Allocator> IntoIterator for &'a Box<[T; N], A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 222,
+    "since": "1.99",
+    "sig": "impl<'a, T, const N: usize, A: Allocator> IntoIterator for &'a mut Box<[T; N], A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 233,
+    "since": "1.99",
+    "sig": "pub struct BoxedArrayIntoIter<T, const N: usize, A: Allocator = Global> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 242,
+    "since": "1.99",
+    "sig": "pub fn as_slice(&self) -> &[T] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 248,
+    "since": "1.99",
+    "sig": "pub fn as_mut_slice(&mut self) -> &mut [T] {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 254,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize, A: Allocator> Iterator for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 287,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize, A: Allocator> DoubleEndedIterator for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 306,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize, A: Allocator> ExactSizeIterator for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 317,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize, A: Allocator> FusedIterator for BoxedArrayIntoIter<T, N, A> {}",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 324,
+    "since": "1.99",
+    "sig": "impl<T: Clone, const N: usize, A: Clone + Allocator> Clone for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 324,
+    "since": "1.99",
+    "sig": "impl<T: Clone, const N: usize, A: Clone + Allocator> Clone for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 331,
+    "since": "1.99",
+    "sig": "impl<T: fmt::Debug, const N: usize, A: Allocator> fmt::Debug for BoxedArrayIntoIter<T, N, A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed\\iter.rs",
+    "line": 340,
+    "since": "1.99",
+    "sig": "impl<T, const N: usize, A: Allocator> IntoIterator for Box<[T; N], A> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\linked_list.rs",
+    "line": 868,
+    "since": "1.95",
+    "sig": "pub fn push_front_mut(&mut self, elt: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\linked_list.rs",
+    "line": 939,
+    "since": "1.95",
+    "sig": "pub fn push_back_mut(&mut self, elt: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1104,
+    "since": "1.90",
+    "sig": "impl PartialEq<CStr> for CString {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1117,
+    "since": "1.90",
+    "sig": "impl PartialEq<&CStr> for CString {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1131,
+    "since": "1.90",
+    "sig": "impl PartialEq<Cow<'_, CStr>> for CString {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1226,
+    "since": "1.90",
+    "sig": "impl PartialEq<CString> for CStr {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1240,
+    "since": "1.90",
+    "sig": "impl PartialEq<Cow<'_, Self>> for CStr {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1254,
+    "since": "1.90",
+    "sig": "impl PartialEq<CStr> for Cow<'_, CStr> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1268,
+    "since": "1.90",
+    "sig": "impl PartialEq<&CStr> for Cow<'_, CStr> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\ffi\\c_str.rs",
+    "line": 1282,
+    "since": "1.90",
+    "sig": "impl PartialEq<CString> for Cow<'_, CStr> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 741,
+    "since": "1.99",
+    "sig": "pub const unsafe fn from_parts(ptr: NonNull<T>, length: usize, capacity: usize) -> Self {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 836,
+    "since": "1.93",
+    "sig": "pub const fn into_raw_parts(self) -> (*mut T, usize, usize) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 876,
+    "since": "1.99",
+    "sig": "pub const fn into_parts(self) -> (NonNull<T>, usize, usize) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 1027,
+    "since": "1.95",
+    "sig": "pub fn push_mut(&mut self, value: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 2333,
+    "since": "1.95",
+    "sig": "pub fn insert_mut(&mut self, index: usize, element: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map.rs",
+    "line": 1624,
+    "since": "1.91",
+    "sig": "pub fn extract_if<F, R>(&mut self, range: R, pred: F) -> ExtractIf<'_, K, V, R, F, A>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map.rs",
+    "line": 2130,
+    "since": "1.91",
+    "sig": "pub struct ExtractIf<",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map.rs",
+    "line": 2162,
+    "since": "1.91",
+    "sig": "impl<K, V, R, F, A> fmt::Debug for ExtractIf<'_, K, V, R, F, A>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map.rs",
+    "line": 2174,
+    "since": "1.91",
+    "sig": "impl<K, V, R, F, A: Allocator + Clone> Iterator for ExtractIf<'_, K, V, R, F, A>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map.rs",
+    "line": 2248,
+    "since": "1.91",
+    "sig": "impl<K, V, R, F> FusedIterator for ExtractIf<'_, K, V, R, F>",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\set.rs",
+    "line": 1218,
+    "since": "1.91",
+    "sig": "pub fn extract_if<F, R>(&mut self, range: R, pred: F) -> ExtractIf<'_, T, R, F, A>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\set.rs",
+    "line": 1557,
+    "since": "1.91",
+    "sig": "pub struct ExtractIf<",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\set.rs",
+    "line": 1571,
+    "since": "1.91",
+    "sig": "impl<T, R, F, A> fmt::Debug for ExtractIf<'_, T, R, F, A>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\set.rs",
+    "line": 1584,
+    "since": "1.91",
+    "sig": "impl<T, R, F, A: Allocator + Clone> Iterator for ExtractIf<'_, T, R, F, A>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\set.rs",
+    "line": 1604,
+    "since": "1.91",
+    "sig": "impl<T, R, F, A: Allocator + Clone> FusedIterator for ExtractIf<'_, T, R, F, A>",
+    "unsafe_near": false
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 1489,
+    "since": "1.99",
+    "sig": "pub fn retain_back(&mut self, len: usize) {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2255,
+    "since": "1.93",
+    "sig": "pub fn pop_front_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2277,
+    "since": "1.93",
+    "sig": "pub fn pop_back_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2313,
+    "since": "1.95",
+    "sig": "pub fn push_front_mut(&mut self, value: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2356,
+    "since": "1.95",
+    "sig": "pub fn push_back_mut(&mut self, value: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2563,
+    "since": "1.95",
+    "sig": "pub fn insert_mut(&mut self, index: usize, value: T) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map\\entry.rs",
+    "line": 337,
+    "since": "1.92",
+    "sig": "pub fn insert_entry(self, value: V) -> OccupiedEntry<'a, K, V, A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map\\entry.rs",
+    "line": 447,
+    "since": "1.92",
+    "sig": "pub fn insert_entry(mut self, value: V) -> OccupiedEntry<'a, K, V, A> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\env.rs",
+    "line": 105,
+    "since": "1.98",
+    "sig": "impl !Send for VarsOs {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\env.rs",
+    "line": 108,
+    "since": "1.98",
+    "sig": "impl !Sync for VarsOs {}",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\fs.rs",
+    "line": 462,
+    "since": "1.99",
+    "sig": "pub fn set_times<P: AsRef<Path>>(path: P, times: FileTimes) -> io::Result<()> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\fs.rs",
+    "line": 502,
+    "since": "1.99",
+    "sig": "pub fn set_times_nofollow<P: AsRef<Path>>(path: P, times: FileTimes) -> io::Result<()> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\panic.rs",
+    "line": 126,
+    "since": "1.91",
+    "sig": "pub fn payload_as_str(&self) -> Option<&str> {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 1728,
+    "since": "1.91",
+    "sig": "pub fn add_extension<S: AsRef<OsStr>>(&mut self, extension: S) -> bool {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 1813,
+    "since": "1.98",
+    "sig": "pub fn into_string(self) -> Result<String, PathBuf> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2253,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<str> for PathBuf {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2261,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<PathBuf> for str {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2269,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<String> for PathBuf {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2277,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<PathBuf> for String {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2868,
+    "since": "1.98",
+    "sig": "pub fn is_empty(&self) -> bool {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 2935,
+    "since": "1.91",
+    "sig": "pub fn file_prefix(&self) -> Option<&OsStr> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 3204,
+    "since": "1.91",
+    "sig": "pub fn with_added_extension<S: AsRef<OsStr>>(&self, extension: S) -> PathBuf {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 3762,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<str> for Path {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 3771,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<Path> for str {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 3779,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<String> for Path {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\path.rs",
+    "line": 3787,
+    "since": "1.91",
+    "sig": "impl cmp::PartialEq<Path> for String {",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 177,
+    "since": "1.94",
+    "sig": "pub fn force_mut(this: &mut LazyLock<T, F>) -> &mut T {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 283,
+    "since": "1.94",
+    "sig": "pub fn get_mut(this: &mut LazyLock<T, F>) -> Option<&mut T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 311,
+    "since": "1.94",
+    "sig": "pub fn get(this: &LazyLock<T, F>) -> Option<&T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 400,
+    "since": "1.96",
+    "sig": "impl<T, F> From<T> for LazyLock<T, F> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\thread\\local.rs",
+    "line": 644,
+    "since": "1.99",
+    "sig": "pub fn update(&'static self, f: impl FnOnce(T) -> T)",
+    "unsafe_near": false
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\poison\\rwlock.rs",
+    "line": 883,
+    "since": "1.92",
+    "sig": "pub fn downgrade(s: Self) -> RwLockReadGuard<'rwlock, T> {",
+    "unsafe_near": true
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\os\\windows\\ffi.rs",
+    "line": 140,
+    "since": "1.91",
+    "sig": "impl fmt::Debug for EncodeWide<'_> {",
+    "unsafe_near": false
+  }
+]

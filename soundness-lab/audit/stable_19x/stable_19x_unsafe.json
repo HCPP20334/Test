@@ -1,0 +1,450 @@
+[
+  {
+    "crate": "core",
+    "file": "core\\src\\cell.rs",
+    "line": 755,
+    "since": "1.91",
+    "sig": "pub const fn as_array_of_cells(&self) -> &[Cell<T>; N] {",
+    "snippet": "{\n        \n        unsafe { &*(self as *const Cell<[T; N]> as *const [Cell<T>; N]) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\time.rs",
+    "line": 334,
+    "since": "1.93",
+    "sig": "pub const fn from_nanos_u128(nanos: u128) -> Duration {",
+    "snippet": "{\n        const NANOS_PER_SEC: u128 = self::NANOS_PER_SEC as u128;\n        let Ok(secs) = u64::try_from(nanos / NANOS_PER_SEC) else {\n            panic!(\"\");\n        };\n        let subsec_nanos = (nan"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\alloc\\layout.rs",
+    "line": 550,
+    "since": "1.95",
+    "sig": "pub const fn extend_packed(&self, next: Self) -> Result<Self, LayoutError> {",
+    "snippet": "{\n        \n        \n        let new_size = unsafe { unchecked_add(self.size, next.size) };\n        \n        Layout::from_size_alignment(new_size, self.align)\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\array\\mod.rs",
+    "line": 54,
+    "since": "1.91",
+    "sig": "pub fn repeat<T: Clone, const N: usize>(val: T) -> [T; N] {",
+    "snippet": "{\n    let mut iter = repeat_n(val, N);\n    \n    \n    from_fn(move |_| unsafe { iter.next().unwrap_unchecked() })\n}"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 179,
+    "since": "1.94",
+    "sig": "pub fn force_mut(this: &mut LazyCell<T, F>) -> &mut T {",
+    "snippet": "{\n        #[cold]\n        \n        \n        unsafe fn really_init_mut<T, F: FnOnce() -> T>(state: &mut State<T, F>) -> &mut T {\n            \n            struct PoisonOnPanic<T, F>(*mut State<T, F>);\n "
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\cell\\lazy.rs",
+    "line": 301,
+    "since": "1.94",
+    "sig": "pub fn get(this: &LazyCell<T, F>) -> Option<&T> {",
+    "snippet": "{\n        \n        \n        \n        \n        let state = unsafe { &*this.state.get() };\n        match state {\n            State::Init(data) => Some(data),\n            _ => None,\n        }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 276,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "snippet": "{\n                let mut offset;\n\n                #[cfg(not(feature = \"\"))]\n                \n                unsafe {\n                    offset = self.unsigned_abs()._fmt_inner(&mut buf.buf);\n      "
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 320,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "snippet": "{\n                let offset;\n\n                #[cfg(not(feature = \"\"))]\n                \n                unsafe {\n                    offset = self._fmt_inner(&mut buf.buf);\n                }\n       "
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 764,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "snippet": "{\n        let diff = buf.buf.len() - U128_MAX_DEC_N;\n        \n        \n        \n        \n        \n        \n        unsafe { self._fmt(buf.buf.get_unchecked_mut(diff..)) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\fmt\\num.rs",
+    "line": 796,
+    "since": "1.98",
+    "sig": "pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {",
+    "snippet": "{\n        let diff = buf.buf.len() - U128_MAX_DEC_N;\n        \n        \n        \n        \n        \n        let mut offset =\n            \n            unsafe { self.unsigned_abs()._fmt_inner(buf.buf.get_"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1163,
+    "since": "1.93",
+    "sig": "pub const fn write_copy_of_slice(&mut self, src: &[T]) -> &mut [T]",
+    "snippet": "{\n        \n        let uninit_src: &[MaybeUninit<T>] = unsafe { super::transmute(src) };\n\n        self.copy_from_slice(uninit_src);\n\n        \n        unsafe { self.assume_init_mut() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\mem\\maybe_uninit.rs",
+    "line": 1223,
+    "since": "1.93",
+    "sig": "pub fn write_clone_of_slice(&mut self, src: &[T]) -> &mut [T]",
+    "snippet": "{\n        \n        \n\n        assert_eq!(self.len(), src.len(), \"\");\n\n        \n        \n        \n        let len = self.len();\n        let src = &src[..len];\n\n        \n        let mut guard = Guard { s"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\panic\\location.rs",
+    "line": 233,
+    "since": "1.92",
+    "sig": "pub const fn file_as_c_str(&self) -> &'a CStr {",
+    "snippet": "{\n        let filename = self.filename.as_ptr();\n\n        \n        \n        let cstr_len = unsafe { crate::mem::size_of_val_raw(filename).unchecked_add(1) };\n\n        \n        let slice = unsafe { cra"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 853,
+    "since": "1.93",
+    "sig": "pub const fn as_array<const N: usize>(&self) -> Option<&[T; N]> {",
+    "snippet": "{\n        if self.len() == N {\n            let ptr = self.as_ptr().cast_array();\n\n            \n            let me = unsafe { &*ptr };\n            Some(me)\n        } else {\n            None\n        }\n "
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\slice\\mod.rs",
+    "line": 872,
+    "since": "1.93",
+    "sig": "pub const fn as_mut_array<const N: usize>(&mut self) -> Option<&mut [T; N]> {",
+    "snippet": "{\n        if self.len() == N {\n            let ptr = self.as_mut_ptr().cast_array();\n\n            \n            let me = unsafe { &mut *ptr };\n            Some(me)\n        } else {\n            None\n   "
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\str\\mod.rs",
+    "line": 424,
+    "since": "1.91",
+    "sig": "pub const fn floor_char_boundary(&self, index: usize) -> usize {",
+    "snippet": "{\n        if index >= self.len() {\n            return self.len();\n        }\n        if self.as_bytes()[index].is_utf8_char_boundary() {\n            return index;\n        }\n        \n        \n\n        \n"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 647,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut bool) -> &mut Self {",
+    "snippet": "{\n        \n        \n        unsafe { &mut *(v as *mut bool as *mut Self) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 682,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [bool] {",
+    "snippet": "{\n        \n        unsafe { &mut *(this as *mut [Self] as *mut [bool]) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 707,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [bool]) -> &mut [Self] {",
+    "snippet": "{\n        \n        \n        unsafe { &mut *(v as *mut [bool] as *mut [Self]) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1630,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut *mut T) -> &mut Self {",
+    "snippet": "{\n        let [] = [(); align_of::<AtomicPtr<()>>() - align_of::<*mut ()>()];\n        \n        \n        \n        \n        unsafe { &mut *(v as *mut *mut T as *mut Self) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1674,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [*mut T] {",
+    "snippet": "{\n        \n        unsafe { &mut *(this as *mut [Self] as *mut [*mut T]) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 1709,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [*mut T]) -> &mut [Self] {",
+    "snippet": "{\n        \n        \n        \n        \n        unsafe { &mut *(v as *mut [*mut T] as *mut [Self]) }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2309,
+    "since": "1.91",
+    "sig": "pub fn fetch_byte_add(&self, val: usize, order: Ordering) -> *mut T {",
+    "snippet": "{\n        \n        unsafe { atomic_add(self.as_ptr(), val, order).cast() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2345,
+    "since": "1.91",
+    "sig": "pub fn fetch_byte_sub(&self, val: usize, order: Ordering) -> *mut T {",
+    "snippet": "{\n        \n        unsafe { atomic_sub(self.as_ptr(), val, order).cast() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2396,
+    "since": "1.91",
+    "sig": "pub fn fetch_or(&self, val: usize, order: Ordering) -> *mut T {",
+    "snippet": "{\n        \n        unsafe { atomic_or(self.as_ptr(), val, order).cast() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2446,
+    "since": "1.91",
+    "sig": "pub fn fetch_and(&self, val: usize, order: Ordering) -> *mut T {",
+    "snippet": "{\n        \n        unsafe { atomic_and(self.as_ptr(), val, order).cast() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2494,
+    "since": "1.91",
+    "sig": "pub fn fetch_xor(&self, val: usize, order: Ordering) -> *mut T {",
+    "snippet": "{\n        \n        unsafe { atomic_xor(self.as_ptr(), val, order).cast() }\n    }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2782,
+    "since": "1.98",
+    "sig": "pub const fn from_mut(v: &mut $int_type) -> &mut Self {",
+    "snippet": "{\n                let [] = [(); align_of::<Self>() - align_of::<$int_type>()];\n                \n                \n                \n                \n                unsafe { &mut *(v as *mut $int_type a"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2823,
+    "since": "1.98",
+    "sig": "pub const fn get_mut_slice(this: &mut [Self]) -> &mut [$int_type] {",
+    "snippet": "{\n                \n                unsafe { &mut *(this as *mut [Self] as *mut [$int_type]) }\n            }"
+  },
+  {
+    "crate": "core",
+    "file": "core\\src\\sync\\atomic.rs",
+    "line": 2859,
+    "since": "1.98",
+    "sig": "pub const fn from_mut_slice(v: &mut [$int_type]) -> &mut [Self] {",
+    "snippet": "{\n                let [] = [(); align_of::<Self>() - align_of::<$int_type>()];\n                \n                \n                \n                \n                unsafe { &mut *(v as *mut [$int_type]"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 944,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Box<[mem::MaybeUninit<T>]> {",
+    "snippet": "{\n        unsafe { RawVec::with_capacity_zeroed(len).into_box(len) }\n    }"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\boxed.rs",
+    "line": 1495,
+    "since": "1.99",
+    "sig": "pub fn into_non_null(b: Self) -> NonNull<T> {",
+    "snippet": "{\n        \n        \n        \n        \n        \n        unsafe { NonNull::new_unchecked(Self::into_raw(b)) }\n    }"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\rc.rs",
+    "line": 546,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed() -> Rc<mem::MaybeUninit<T>> {",
+    "snippet": "{\n        unsafe {\n            Rc::from_ptr(Rc::allocate_for_layout(\n                Layout::new::<T>(),\n                |layout| Global.allocate_zeroed(layout),\n                <*mut u8>::cast,\n     "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\rc.rs",
+    "line": 1160,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Rc<[mem::MaybeUninit<T>]> {",
+    "snippet": "{\n        unsafe {\n            Rc::from_ptr(Rc::allocate_for_layout(\n                Layout::array::<T>(len).unwrap(),\n                |layout| Global.allocate_zeroed(layout),\n                |mem| me"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 691,
+    "since": "1.99",
+    "sig": "pub fn from_utf8_lossy_owned(v: Vec<u8>) -> String {",
+    "snippet": "{\n        if let Cow::Owned(string) = String::from_utf8_lossy(&v) {\n            string\n        } else {\n            \n            \n            \n            \n            \n            unsafe { String::fr"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 789,
+    "since": "1.98",
+    "sig": "pub fn from_utf16le(v: &[u8]) -> Result<String, FromUtf16Error> {",
+    "snippet": "{\n        let (chunks, []) = v.as_chunks::<2>() else {\n            return Err(FromUtf16Error { kind: FromUtf16ErrorKind::OddBytes });\n        };\n        match (cfg!(target_endian = \"\"), unsafe { v.ali"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 827,
+    "since": "1.98",
+    "sig": "pub fn from_utf16le_lossy(v: &[u8]) -> String {",
+    "snippet": "{\n        match (cfg!(target_endian = \"\"), unsafe { v.align_to::<u16>() }) {\n            (true, ([], v, [])) => Self::from_utf16_lossy(v),\n            (true, ([], v, [_remainder])) => Self::from_utf16"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 862,
+    "since": "1.98",
+    "sig": "pub fn from_utf16be(v: &[u8]) -> Result<String, FromUtf16Error> {",
+    "snippet": "{\n        let (chunks, []) = v.as_chunks::<2>() else {\n            return Err(FromUtf16Error { kind: FromUtf16ErrorKind::OddBytes });\n        };\n        match (cfg!(target_endian = \"\"), unsafe { v.ali"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 900,
+    "since": "1.98",
+    "sig": "pub fn from_utf16be_lossy(v: &[u8]) -> String {",
+    "snippet": "{\n        match (cfg!(target_endian = \"\"), unsafe { v.align_to::<u16>() }) {\n            (true, ([], v, [])) => Self::from_utf16_lossy(v),\n            (true, ([], v, [_remainder])) => Self::from_utf16"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\string.rs",
+    "line": 2283,
+    "since": "1.99",
+    "sig": "pub fn into_utf8_lossy(self) -> String {",
+    "snippet": "{\n        const REPLACEMENT: &str = \"\";\n\n        let mut res = {\n            let mut v = Vec::with_capacity(self.bytes.len());\n\n            \n            \n            v.extend_from_slice(&self.bytes[.."
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\sync.rs",
+    "line": 561,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed() -> Arc<mem::MaybeUninit<T>> {",
+    "snippet": "{\n        unsafe {\n            Arc::from_ptr(Arc::allocate_for_layout(\n                Layout::new::<T>(),\n                |layout| Global.allocate_zeroed(layout),\n                <*mut u8>::cast,\n   "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\sync.rs",
+    "line": 1315,
+    "since": "1.92",
+    "sig": "pub fn new_zeroed_slice(len: usize) -> Arc<[mem::MaybeUninit<T>]> {",
+    "snippet": "{\n        unsafe {\n            Arc::from_ptr(Arc::allocate_for_layout(\n                Layout::array::<T>(len).unwrap(),\n                |layout| Global.allocate_zeroed(layout),\n                |mem| "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\linked_list.rs",
+    "line": 868,
+    "since": "1.95",
+    "sig": "pub fn push_front_mut(&mut self, elt: T) -> &mut T {",
+    "snippet": "{\n        let mut node =\n            Box::into_non_null_with_allocator(Box::new_in(Node::new(elt), &self.alloc)).0;\n        \n        unsafe {\n            self.push_front_node(node);\n            &mut n"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\linked_list.rs",
+    "line": 939,
+    "since": "1.95",
+    "sig": "pub fn push_back_mut(&mut self, elt: T) -> &mut T {",
+    "snippet": "{\n        let mut node =\n            Box::into_non_null_with_allocator(Box::new_in(Node::new(elt), &self.alloc)).0;\n        \n        unsafe {\n            self.push_back_node(node);\n            &mut no"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 876,
+    "since": "1.99",
+    "sig": "pub const fn into_parts(self) -> (NonNull<T>, usize, usize) {",
+    "snippet": "{\n        let (ptr, len, capacity) = self.into_raw_parts();\n        \n        (unsafe { NonNull::new_unchecked(ptr) }, len, capacity)\n    }"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 1027,
+    "since": "1.95",
+    "sig": "pub fn push_mut(&mut self, value: T) -> &mut T {",
+    "snippet": "{\n        \n        let len = self.len;\n        \n        \n        if len == self.buf.capacity() {\n            self.buf.grow_one();\n        }\n        unsafe {\n            let end = self.as_mut_ptr().add"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\vec\\mod.rs",
+    "line": 2333,
+    "since": "1.95",
+    "sig": "pub fn insert_mut(&mut self, index: usize, element: T) -> &mut T {",
+    "snippet": "{\n        #[cold]\n        #[cfg_attr(not(panic = \"\"), inline(never))]\n        #[track_caller]\n        #[optimize(size)]\n        fn assert_failed(index: usize, len: usize) -> ! {\n            panic!(\"\")"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 1489,
+    "since": "1.99",
+    "sig": "pub fn retain_back(&mut self, len: usize) {",
+    "snippet": "{\n        unsafe {\n            if len >= self.len {\n                \n                return;\n            }\n\n            let (front, back) = self.as_mut_slices();\n            if len > back.len() {\n    "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2313,
+    "since": "1.95",
+    "sig": "pub fn push_front_mut(&mut self, value: T) -> &mut T {",
+    "snippet": "{\n        if self.is_full() {\n            self.grow();\n        }\n\n        self.head = self.wrap_sub(self.head, 1);\n        self.len += 1;\n        \n        unsafe { self.buffer_write(self.head, value) "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2356,
+    "since": "1.95",
+    "sig": "pub fn push_back_mut(&mut self, value: T) -> &mut T {",
+    "snippet": "{\n        if self.is_full() {\n            self.grow();\n        }\n\n        let len = self.len;\n        self.len += 1;\n        unsafe { self.buffer_write(self.to_wrapped_index(len), value) }\n    }"
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\vec_deque\\mod.rs",
+    "line": 2563,
+    "since": "1.95",
+    "sig": "pub fn insert_mut(&mut self, index: usize, value: T) -> &mut T {",
+    "snippet": "{\n        assert!(index <= self.len(), \"\");\n\n        if self.is_full() {\n            self.grow();\n        }\n\n        let k = self.len - index;\n        if k < index {\n            \n            \n        "
+  },
+  {
+    "crate": "alloc",
+    "file": "alloc\\src\\collections\\btree\\map\\entry.rs",
+    "line": 447,
+    "since": "1.92",
+    "sig": "pub fn insert_entry(mut self, value: V) -> OccupiedEntry<'a, K, V, A> {",
+    "snippet": "{\n        let handle = match self.handle {\n            None => {\n                \n                let map = unsafe { self.dormant_map.reborrow() };\n                let root = map.root.insert(NodeRef::"
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 177,
+    "since": "1.94",
+    "sig": "pub fn force_mut(this: &mut LazyLock<T, F>) -> &mut T {",
+    "snippet": "{\n        #[cold]\n        \n        \n        unsafe fn really_init_mut<T, F: FnOnce() -> T>(this: &mut LazyLock<T, F>) -> &mut T {\n            struct PoisonOnPanic<'a, T, F>(&'a mut LazyLock<T, F>);\n  "
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 283,
+    "since": "1.94",
+    "sig": "pub fn get_mut(this: &mut LazyLock<T, F>) -> Option<&mut T> {",
+    "snippet": "{\n        \n        let state = this.once.state();\n        match state {\n            \n            \n            OnceExclusiveState::Complete => Some(unsafe { &mut this.data.get_mut().value }),\n         "
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\lazy_lock.rs",
+    "line": 311,
+    "since": "1.94",
+    "sig": "pub fn get(this: &LazyLock<T, F>) -> Option<&T> {",
+    "snippet": "{\n        if this.once.is_completed() {\n            \n            \n            \n            Some(unsafe { &(*this.data.get()).value })\n        } else {\n            None\n        }\n    }"
+  },
+  {
+    "crate": "std",
+    "file": "std\\src\\sync\\poison\\rwlock.rs",
+    "line": 883,
+    "since": "1.92",
+    "sig": "pub fn downgrade(s: Self) -> RwLockReadGuard<'rwlock, T> {",
+    "snippet": "{\n        let lock = s.lock;\n\n        \n        forget(s);\n\n        \n        \n        unsafe { lock.inner.downgrade() };\n\n        \n        unsafe { RwLockReadGuard::new(lock).unwrap_or_else(PoisonError"
+  }
+]

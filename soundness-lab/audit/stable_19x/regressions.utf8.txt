@@ -1,0 +1,75 @@
+=== alloc/src/alloc.rs
+   @@ -51,5 +51,32 @@ | /// return a dangling pointer) and overallocating.
+=== alloc/src/boxed/thin.rs
+   @@ -240,29 +241,35 @@ | // we use `layout.dangling()` for this case, which should have a valid
+   @@ -240,29 +241,35 @@ | layout.dangling_ptr()
+   @@ -277,30 +284,36 @@ | // we use `layout.dangling()` for this case, which should have a valid
+   @@ -277,30 +284,36 @@ | layout.dangling_ptr()
+=== alloc/src/boxed.rs
+   @@ -55,16 +55,22 @@ | //! on zero-sized values. It is recommended to use [`ptr::dangling`] instead.
+   @@ -55,16 +55,22 @@ | //! Note that even the [`Global`] allocator might not use dangling pointers for
+   @@ -225,5 +232,70 @@ | /// auto trait impls to `Box` would cause regressions (#162850).
+   @@ -225,5 +232,70 @@ | const fn dangling() -> Self
+   @@ -225,5 +232,70 @@ | BoxRaw { pointer: NonNull::dangling(), _marker: PhantomData }
+   @@ -225,5 +232,70 @@ | #[expect(ineffective_unstable_trait_impl, reason = "See #164109")]
+   @@ -250,2 +322,5 @@ | return layout.dangling_ptr().as_ptr();
+   @@ -778,2 +766,83 @@ | // SAFETY: `raw` isn't dangling since it points to a non-zero-sized
+   @@ -778,2 +766,83 @@ | // SAFETY: `raw` isn't dangling since it points to a non-zero-sized
+   @@ -1294,5 +1391,12 @@ | /// sufficiently aligned non-null pointer, e.g. [`ptr::dangling`].
+   @@ -1345,5 +1450,12 @@ | /// sufficiently aligned pointer, e.g. [`NonNull::dangling`].
+   @@ -1395,2 +1508,7 @@ | /// [`size_of_val`], is non-zero (the `Box` may be a dangling pointer
+   @@ -1457,2 +1576,7 @@ | /// [`size_of_val`], is non-zero (the `Box` may be a dangling pointer
+   @@ -1519,5 +1643,12 @@ | /// sufficiently aligned non-null pointer, e.g. [`ptr::dangling`].
+   @@ -1576,5 +1705,12 @@ | /// sufficiently aligned pointer, e.g. [`NonNull::dangling`].
+   @@ -1631,2 +1763,7 @@ | /// [`size_of_val`], is non-zero (the `Box` may be a dangling pointer
+   @@ -1693,2 +1828,7 @@ | /// [`size_of_val`], is non-zero (the `Box` may be a dangling pointer
+   @@ -2034,3 +2165,5 @@ | let ptr: BoxRaw<[T]> = BoxRaw::<[T; 0]>::dangling();
+   @@ -2034,3 +2165,5 @@ | // SAFETY: `[T; 0]` is a ZST, for which `dangling` is valid to turn into a `Box`,
+   @@ -2044,6 +2177,9 @@ | // - `[u8; 0]` is a ZST, for which `dangling` is valid to turn into a `Box`
+   @@ -2044,6 +2177,9 @@ | let bytes: BoxRaw<[u8]> = BoxRaw::<[u8; 0]>::dangling();
+=== alloc/src/collections/btree/map/tests.rs
+   @@ -2430,2 +2430,27 @@ | // Regression test for #158165: a comparator that panics partway through
+   @@ -2430,2 +2430,27 @@ | // correct. See the reproducer on the issue for the double free.
+=== alloc/src/collections/btree/split.rs
+   @@ -46,9 +47,21 @@ | // that state and double-free the shared values (#158165), so abort
+=== alloc/src/raw_vec/mod.rs
+   @@ -54,10 +57,12 @@ | /// * Produces `NonNull::dangling()` on zero-sized types.
+   @@ -54,10 +57,12 @@ | /// * Produces `NonNull::dangling()` on zero-length allocations.
+   @@ -54,10 +57,12 @@ | /// * Avoids freeing `NonNull::dangling()`.
+   @@ -94,2 +99,7 @@ | // FIXME: Consider moving these impls to `RawVec`, once #162850 is resolved.
+   @@ -291,3 +308,3 @@ | /// `NonNull::dangling()` if `capacity == 0` or `T` is zero-sized. In the former case, you must
+=== alloc/src/raw_vec/tests.rs
+   @@ -86,3 +86,3 @@ | assert_eq!(v.ptr(), core::ptr::dangling_mut::<T>());
+=== alloc/src/string.rs
+   @@ -926,2 +966,6 @@ | /// If `capacity == 0`, then `pointer` may be dangling. Otherwise,
+   @@ -2106,2 +2161,10 @@ | // that the new contents are valid UTF-8. The only potentially-unsound
+=== alloc/src/vec/mod.rs
+   @@ -53,17 +53,42 @@ | //!   overallocated memory may end up being leaked. Use [`ptr::dangling`] instead.
+   @@ -544,30 +560,6 @@ | /// Violating them may cause problems like corrupting the allocator's
+   @@ -650,25 +642,6 @@ | /// Violating them may cause problems like corrupting the allocator's
+   @@ -1087,24 +1060,5 @@ | /// Violating them may cause problems like corrupting the allocator's
+   @@ -1204,24 +1154,5 @@ | /// Violating them may cause problems like corrupting the allocator's
+=== core/src/alloc/mod.rs
+   @@ -202,2 +246,6 @@ | /// The returned block may be uninitialized, so it is unsound to read it
+   @@ -240,2 +311,21 @@ | /// // N.B. the below would be unsound with `allocate` rather than `allocate_zeroed`.
+   @@ -274,3 +365,5 @@ | /// unsound to read them before they are written. Use [`grow_zeroed`](Self::grow_zeroed)
+   @@ -546,5 +709,5 @@ | /// for an arbitrary `Allocator + 'static` due to [edge-case interactions][unsound] with e.g.
+=== core/src/arch.rs
+   @@ -67,8 +68,19 @@ | /// application state (e.g. signal handlers) cannot always rely on that for soundness.
+   @@ -67,8 +68,19 @@ | /// If you do rely on this, such that your code's soundness requires applications to not continue
+=== core/src/lib.rs
+   @@ -229,2 +233,7 @@ | reason = "accepted as stable after accidental stabilization in 1.96, see #154645"
+=== core/src/mem/type_info.rs
+   @@ -12,7 +45,41 @@ | /// FIXME(#146922): add all the common types
+=== core/src/num/f64.rs
+   @@ -1764,2 +1706,70 @@ | /// # // FIXME(#114479): on `i586`, x87 excess precision gives neither allowed result
+=== core/src/num/imp/flt2dec/strategy/dragon.rs
+   @@ -17,5 +17,19 @@ | // FIXME(#162879): these tables have u64 and u32 versions, future versions may be generated by macro.
+=== core/src/num/mod.rs
+   @@ -1816,8 +1827,11 @@ | // that it produces the same assembly as wrapping ones. See #163099.
+=== core/src/offload/mod.rs
+   @@ -48,56 +152,187 @@ | /// Implementations must also implement [`check_launch`] correctly since it is soundness-critical.
+   @@ -48,56 +152,187 @@ | /// # Soundness
+   @@ -48,56 +152,187 @@ | /// This check is soundness-critical. It may only return `Ok` unconditionally
+=== std/src/lib.rs
+   @@ -753,6 +754,12 @@ | reason = "accepted as stable after accidental stabilization in 1.96, see #154645"

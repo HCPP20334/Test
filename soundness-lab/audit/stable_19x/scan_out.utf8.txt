@@ -1,0 +1,202 @@
+total 332
+Counter({'1.91': 76, '1.98': 48, '1.95': 47, '1.96': 46, '1.99': 36, '1.93': 23, '1.94': 16, '1.97': 15, '1.90': 13, '1.92': 12})
+1.95 core\src\cell.rs:696 impl<T, const N: usize> AsRef<[Cell<T>; N]> for Cell<[T; N]> {
+1.95 core\src\cell.rs:704 impl<T, const N: usize> AsRef<[Cell<T>]> for Cell<[T; N]> {
+1.95 core\src\cell.rs:712 impl<T> AsRef<[Cell<T>]> for Cell<[T]> {
+1.91 core\src\cell.rs:755 pub const fn as_array_of_cells(&self) -> &[Cell<T>; N] {
+1.95 core\src\hint.rs:784 pub const fn cold_path() {
+1.93 core\src\time.rs:334 pub const fn from_nanos_u128(nanos: u128) -> Duration {
+1.92 core\src\wtf8.rs:611 impl fmt::Debug for EncodeWide<'_> {
+1.99 core\src\alloc\layout.rs:259 pub const unsafe fn for_value_raw<T: ?Sized>(val: *const T) -> Self {
+1.95 core\src\alloc\layout.rs:276 pub const fn dangling_ptr(&self) -> NonNull<u8> {
+1.95 core\src\alloc\layout.rs:435 pub const fn repeat(&self, n: usize) -> Result<(Self, usize), LayoutError> {
+1.95 core\src\alloc\layout.rs:532 pub const fn repeat_packed(&self, n: usize) -> Result<Self, LayoutError> {
+1.95 core\src\alloc\layout.rs:550 pub const fn extend_packed(&self, next: Self) -> Result<Self, LayoutError> {
+1.99 core\src\array\iter.rs:38 impl<T, const N: usize> !Iterator for [T; N] {}
+1.91 core\src\array\mod.rs:54 pub fn repeat<T: Clone, const N: usize>(val: T) -> [T; N] {
+1.94 core\src\cell\lazy.rs:179 pub fn force_mut(this: &mut LazyCell<T, F>) -> &mut T {
+1.94 core\src\cell\lazy.rs:277 pub fn get_mut(this: &mut LazyCell<T, F>) -> Option<&mut T> {
+1.94 core\src\cell\lazy.rs:301 pub fn get(this: &LazyCell<T, F>) -> Option<&T> {
+1.90 core\src\ffi\c_str.rs:671 impl PartialEq<&Self> for CStr {
+1.96 core\src\ffi\c_str.rs:726 impl ops::Index<range::RangeFrom<usize>> for CStr {
+1.99 core\src\ffi\va_list.rs:226 pub struct VaList<'a> {
+1.99 core\src\ffi\va_list.rs:232 impl fmt::Debug for VaList<'_> {
+1.99 core\src\ffi\va_list.rs:253 fn clone(&self) -> Self {
+1.99 core\src\ffi\va_list.rs:269 fn drop(&mut self) {
+1.99 core\src\ffi\va_list.rs:479 pub const unsafe fn next_arg<T: VaArgSafe>(&mut self) -> T {
+1.98 core\src\fmt\num.rs:276 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:320 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:764 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.98 core\src\fmt\num.rs:796 pub fn format_into(self, buf: &mut NumBuffer<Self>) -> &str {
+1.93 core\src\mem\maybe_uninit.rs:1163 pub const fn write_copy_of_slice(&mut self, src: &[T]) -> &mut [T]
+1.93 core\src\mem\maybe_uninit.rs:1223 pub fn write_clone_of_slice(&mut self, src: &[T]) -> &mut [T]
+1.93 core\src\mem\maybe_uninit.rs:1554 pub const unsafe fn assume_init_drop(&mut self)
+1.93 core\src\mem\maybe_uninit.rs:1576 pub const unsafe fn assume_init_ref(&self) -> &[T] {
+1.93 core\src\mem\maybe_uninit.rs:1595 pub const unsafe fn assume_init_mut(&mut self) -> &mut [T] {
+1.95 core\src\mem\maybe_uninit.rs:1622 impl<T, const N: usize> From<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {
+1.95 core\src\mem\maybe_uninit.rs:1630 impl<T, const N: usize> AsRef<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {
+1.95 core\src\mem\maybe_uninit.rs:1639 impl<T, const N: usize> AsRef<[MaybeUninit<T>]> for MaybeUninit<[T; N]> {
+1.95 core\src\mem\maybe_uninit.rs:1647 impl<T, const N: usize> AsMut<[MaybeUninit<T>; N]> for MaybeUninit<[T; N]> {
+1.95 core\src\mem\maybe_uninit.rs:1656 impl<T, const N: usize> AsMut<[MaybeUninit<T>]> for MaybeUninit<[T; N]> {
+1.95 core\src\mem\maybe_uninit.rs:1664 impl<T, const N: usize> From<MaybeUninit<[T; N]>> for [MaybeUninit<T>; N] {
+1.99 core\src\mem\mod.rs:466 pub const unsafe fn size_of_val_raw<T: ?Sized>(val: *const T) -> usize {
+1.99 core\src\mem\mod.rs:640 pub const unsafe fn align_of_val_raw<T: ?Sized>(val: *const T) -> usize {
+1.91 core\src\num\int_macros.rs:625 pub const fn strict_add(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:715 pub const fn strict_add_unsigned(self, rhs: $UnsignedT) -> Self {
+1.91 core\src\num\int_macros.rs:765 pub const fn strict_sub(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:855 pub const fn strict_sub_unsigned(self, rhs: $UnsignedT) -> Self {
+1.91 core\src\num\int_macros.rs:905 pub const fn strict_mul(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:1015 pub const fn strict_div(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:1085 pub const fn strict_div_euclid(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:1257 pub const fn strict_rem(self, rhs: Self) -> Self {
+1.91 core\src\num\int_macros.rs:1323 pub const fn strict_rem_euclid(self, rhs: Self) -> Self {
+1.93 core\src\num\int_macros.rs:1361 pub const unsafe fn unchecked_neg(self) -> Self {
+1.91 core\src\num\int_macros.rs:1401 pub const fn strict_neg(self) -> Self {
+1.91 core\src\num\int_macros.rs:1457 pub const fn strict_shl(self, rhs: u32) -> Self {
+1.93 core\src\num\int_macros.rs:1478 pub const unsafe fn unchecked_shl(self, rhs: u32) -> Self {
+1.91 core\src\num\int_macros.rs:1636 pub const fn strict_shr(self, rhs: u32) -> Self {
+1.93 core\src\num\int_macros.rs:1657 pub const unsafe fn unchecked_shr(self, rhs: u32) -> Self {
+1.91 core\src\num\int_macros.rs:1914 pub const fn strict_pow(self, exp: u32) -> Self {
+1.97 core\src\num\nonzero.rs:652 pub const fn isolate_highest_one(self) -> Self {
+1.97 core\src\num\nonzero.rs:684 pub const fn isolate_lowest_one(self) -> Self {
+1.97 core\src\num\nonzero.rs:722 pub const fn highest_one(self) -> u32 {
+1.97 core\src\num\nonzero.rs:745 pub const fn lowest_one(self) -> u32 {
+1.98 core\src\num\nonzero.rs:1409 pub const fn from_str_radix(src: &str, radix: u32) -> Result<Self, ParseIntError> {
+1.92 core\src\num\nonzero.rs:1563 pub const fn div_ceil(self, rhs: Self) -> Self {
+1.97 core\src\num\nonzero.rs:1976 pub const fn bit_width(self) -> NonZero<u32> {
+1.91 core\src\num\uint_macros.rs:972 pub const fn strict_add(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1067 pub const fn strict_add_signed(self, rhs: $SignedT) -> Self {
+1.91 core\src\num\uint_macros.rs:1126 pub const fn strict_sub(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1304 pub const fn checked_signed_diff(self, rhs: Self) -> Option<$SignedT> {
+1.91 core\src\num\uint_macros.rs:1360 pub const fn strict_mul(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1456 pub const fn strict_div(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1510 pub const fn strict_div_euclid(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1656 pub const fn strict_rem(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:1712 pub const fn strict_rem_euclid(self, rhs: Self) -> Self {
+1.91 core\src\num\uint_macros.rs:2008 pub const fn strict_neg(self) -> Self {
+1.91 core\src\num\uint_macros.rs:2064 pub const fn strict_shl(self, rhs: u32) -> Self {
+1.93 core\src\num\uint_macros.rs:2085 pub const unsafe fn unchecked_shl(self, rhs: u32) -> Self {
+1.91 core\src\num\uint_macros.rs:2249 pub const fn strict_shr(self, rhs: u32) -> Self {
+1.93 core\src\num\uint_macros.rs:2270 pub const unsafe fn unchecked_shr(self, rhs: u32) -> Self {
+1.91 core\src\num\uint_macros.rs:3034 pub const fn carrying_add(self, rhs: Self, carry: bool) -> (Self, bool) {
+1.91 core\src\num\uint_macros.rs:3126 pub const fn borrowing_sub(self, rhs: Self, borrow: bool) -> (Self, bool) {
+1.92 core\src\panic\location.rs:233 pub const fn file_as_c_str(&self) -> &'a CStr {
+1.95 core\src\ptr\const_ptr.rs:298 pub const unsafe fn as_ref_unchecked<'a>(self) -> &'a T {
+1.93 core\src\ptr\const_ptr.rs:1489 pub const fn as_array<const N: usize>(self) -> Option<*const [T; N]> {
+1.95 core\src\ptr\mut_ptr.rs:295 pub const unsafe fn as_ref_unchecked<'a>(self) -> &'a T {
+1.95 core\src\ptr\mut_ptr.rs:622 pub const unsafe fn as_mut_unchecked<'a>(self) -> &'a mut T {
+1.93 core\src\ptr\mut_ptr.rs:1750 pub const fn as_mut_array<const N: usize>(self) -> Option<*mut [T; N]> {
+1.96 core\src\range\iter.rs:11 pub struct RangeIter<A>(pub(crate) legacy::Range<A>);
+1.96 core\src\range\iter.rs:68 impl<A: Step> Iterator for RangeIter<A> {
+1.96 core\src\range\iter.rs:136 impl<A: Step> DoubleEndedIterator for RangeIter<A> {
+1.96 core\src\range\iter.rs:160 impl<A: Step> IntoIterator for Range<A> {
+1.95 core\src\range\iter.rs:172 pub struct RangeInclusiveIter<A>(legacy::RangeInclusive<A>);
+1.95 core\src\range\iter.rs:203 impl<A: Step> Iterator for RangeInclusiveIter<A> {
+1.95 core\src\range\iter.rs:259 impl<A: Step> DoubleEndedIterator for RangeInclusiveIter<A> {
+1.96 core\src\range\iter.rs:327 pub struct RangeFromIter<A> {
+1.96 core\src\range\iter.rs:365 impl<A: Step> Iterator for RangeFromIter<A> {
+1.96 core\src\slice\index.rs:438 fn get(self, slice: &[T]) -> Option<&[T]> {
+1.96 core\src\slice\index.rs:574 fn get(self, slice: &[T]) -> Option<&[T]> {
+1.95 core\src\slice\index.rs:715 fn get(self, slice: &[T]) -> Option<&[T]> {
+1.96 core\src\slice\index.rs:797 fn get(self, slice: &[T]) -> Option<&[T]> {
+1.94 core\src\slice\iter.rs:2179 pub struct ArrayWindows<'a, T: 'a, const N: usize> {
+1.94 core\src\slice\iter.rs:2192 impl<T, const N: usize> Clone for ArrayWindows<'_, T, N> {
+1.94 core\src\slice\iter.rs:2199 impl<'a, T, const N: usize> Iterator for ArrayWindows<'a, T, N> {
+1.94 core\src\slice\iter.rs:2244 impl<'a, T, const N: usize> DoubleEndedIterator for ArrayWindows<'a, T, N> {
+1.94 core\src\slice\iter.rs:2263 impl<T, const N: usize> ExactSizeIterator for ArrayWindows<'_, T, N> {
+1.94 core\src\slice\iter.rs:2273 impl<T, const N: usize> FusedIterator for ArrayWindows<'_, T, N> {}
+1.93 core\src\slice\mod.rs:853 pub const fn as_array<const N: usize>(&self) -> Option<&[T; N]> {
+1.93 core\src\slice\mod.rs:872 pub const fn as_mut_array<const N: usize>(&mut self) -> Option<&mut [T; N]> {
+1.98 core\src\slice\mod.rs:5336 pub fn subslice_range(&self, subslice: &[T]) -> Option<core::range::Range<usize>> {
+1.91 core\src\str\mod.rs:424 pub const fn floor_char_boundary(&self, index: usize) -> usize {
+1.91 core\src\str\mod.rs:481 pub const fn ceil_char_boundary(&self, index: usize) -> usize {
+1.98 core\src\str\mod.rs:3275 pub fn substr_range(&self, substr: &str) -> Option<Range<usize>> {
+1.96 core\src\str\traits.rs:261 fn get(self, slice: &str) -> Option<&Self::Output> {
+1.96 core\src\str\traits.rs:548 fn get(self, slice: &str) -> Option<&Self::Output> {
+1.95 core\src\str\traits.rs:678 fn get(self, slice: &str) -> Option<&Self::Output> {
+1.96 core\src\str\traits.rs:770 fn get(self, slice: &str) -> Option<&Self::Output> {
+1.98 core\src\sync\atomic.rs:647 pub const fn from_mut(v: &mut bool) -> &mut Self {
+1.98 core\src\sync\atomic.rs:682 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [bool] {
+1.98 core\src\sync\atomic.rs:707 pub const fn from_mut_slice(v: &mut [bool]) -> &mut [Self] {
+1.95 core\src\sync\atomic.rs:1420 pub fn try_update(
+1.95 core\src\sync\atomic.rs:1483 pub fn update(
+1.98 core\src\sync\atomic.rs:1630 pub const fn from_mut(v: &mut *mut T) -> &mut Self {
+1.98 core\src\sync\atomic.rs:1674 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [*mut T] {
+1.98 core\src\sync\atomic.rs:1709 pub const fn from_mut_slice(v: &mut [*mut T]) -> &mut [Self] {
+1.91 core\src\sync\atomic.rs:2229 pub fn fetch_ptr_add(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2274 pub fn fetch_ptr_sub(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2309 pub fn fetch_byte_add(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2345 pub fn fetch_byte_sub(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2396 pub fn fetch_or(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2446 pub fn fetch_and(&self, val: usize, order: Ordering) -> *mut T {
+1.91 core\src\sync\atomic.rs:2494 pub fn fetch_xor(&self, val: usize, order: Ordering) -> *mut T {
+1.98 core\src\sync\atomic.rs:2782 pub const fn from_mut(v: &mut $int_type) -> &mut Self {
+1.98 core\src\sync\atomic.rs:2823 pub const fn get_mut_slice(this: &mut [Self]) -> &mut [$int_type] {
+1.98 core\src\sync\atomic.rs:2859 pub const fn from_mut_slice(v: &mut [$int_type]) -> &mut [Self] {
+1.95 core\src\sync\atomic.rs:3541 pub fn update(
+1.94 core\src\iter\adapters\peekable.rs:410 pub fn next_if_map<R>(&mut self, f: impl FnOnce(I::Item) -> Result<R, I::Item>) -> Option<R> {
+1.94 core\src\iter\adapters\peekable.rs:447 pub fn next_if_map_mut<R>(&mut self, f: impl FnOnce(&mut I::Item) -> Option<R>) -> Option<R> {
+1.99 core\src\iter\adapters\step_by.rs:142 impl<I> FusedIterator for StepBy<I> where I: FusedIterator {}
+1.97 core\src\iter\sources\repeat_n.rs:108 impl<A> Default for RepeatN<A> {
+1.92 alloc\src\boxed.rs:345 pub fn new_zeroed() -> Box<mem::MaybeUninit<T>> {
+1.92 alloc\src\boxed.rs:944 pub fn new_zeroed_slice(len: usize) -> Box<[mem::MaybeUninit<T>]> {
+1.99 alloc\src\boxed.rs:1380 pub unsafe fn from_non_null(ptr: NonNull<T>) -> Self {
+1.99 alloc\src\boxed.rs:1495 pub fn into_non_null(b: Self) -> NonNull<T> {
+1.98 alloc\src\boxed.rs:1784 pub fn as_mut_ptr(b: &mut Self) -> *mut T {
+1.98 alloc\src\boxed.rs:1833 pub fn as_ptr(b: &Self) -> *const T {
+1.91 alloc\src\boxed.rs:2056 impl<T> Default for Pin<Box<T>>
+1.92 alloc\src\rc.rs:546 pub fn new_zeroed() -> Rc<mem::MaybeUninit<T>> {
+1.92 alloc\src\rc.rs:1160 pub fn new_zeroed_slice(len: usize) -> Rc<[mem::MaybeUninit<T>]> {
+1.91 alloc\src\rc.rs:2594 impl<T> Default for Pin<Rc<T>>
+1.99 alloc\src\string.rs:691 pub fn from_utf8_lossy_owned(v: Vec<u8>) -> String {
+1.98 alloc\src\string.rs:789 pub fn from_utf16le(v: &[u8]) -> Result<String, FromUtf16Error> {
+1.98 alloc\src\string.rs:827 pub fn from_utf16le_lossy(v: &[u8]) -> String {
+1.98 alloc\src\string.rs:862 pub fn from_utf16be(v: &[u8]) -> Result<String, FromUtf16Error> {
+1.98 alloc\src\string.rs:900 pub fn from_utf16be_lossy(v: &[u8]) -> String {
+1.93 alloc\src\string.rs:941 pub fn into_raw_parts(self) -> (*mut u8, usize, usize) {
+1.99 alloc\src\string.rs:2283 pub fn into_utf8_lossy(self) -> String {
+1.92 alloc\src\sync.rs:561 pub fn new_zeroed() -> Arc<mem::MaybeUninit<T>> {
+1.92 alloc\src\sync.rs:1315 pub fn new_zeroed_slice(len: usize) -> Arc<[mem::MaybeUninit<T>]> {
+1.91 alloc\src\sync.rs:3893 impl<T> Default for Pin<Arc<T>>
+1.99 alloc\src\boxed\iter.rs:205 impl<'a, const N: usize, I, A: Allocator> !Iterator for &'a Box<[I; N], A> {}
+1.99 alloc\src\boxed\iter.rs:210 impl<'a, const N: usize, I, A: Allocator> !Iterator for &'a mut Box<[I; N], A> {}
+1.99 alloc\src\boxed\iter.rs:213 impl<'a, T, const N: usize, A: Allocator> IntoIterator for &'a Box<[T; N], A> {
+1.99 alloc\src\boxed\iter.rs:222 impl<'a, T, const N: usize, A: Allocator> IntoIterator for &'a mut Box<[T; N], A> {
+1.99 alloc\src\boxed\iter.rs:233 pub struct BoxedArrayIntoIter<T, const N: usize, A: Allocator = Global> {
+1.99 alloc\src\boxed\iter.rs:242 pub fn as_slice(&self) -> &[T] {
+1.99 alloc\src\boxed\iter.rs:248 pub fn as_mut_slice(&mut self) -> &mut [T] {
+1.99 alloc\src\boxed\iter.rs:254 impl<T, const N: usize, A: Allocator> Iterator for BoxedArrayIntoIter<T, N, A> {
+1.99 alloc\src\boxed\iter.rs:287 impl<T, const N: usize, A: Allocator> DoubleEndedIterator for BoxedArrayIntoIter<T, N, A> {
+1.99 alloc\src\boxed\iter.rs:306 impl<T, const N: usize, A: Allocator> ExactSizeIterator for BoxedArrayIntoIter<T, N, A> {
+1.99 alloc\src\boxed\iter.rs:317 impl<T, const N: usize, A: Allocator> FusedIterator for BoxedArrayIntoIter<T, N, A> {}
+1.95 alloc\src\collections\linked_list.rs:868 pub fn push_front_mut(&mut self, elt: T) -> &mut T {
+1.95 alloc\src\collections\linked_list.rs:939 pub fn push_back_mut(&mut self, elt: T) -> &mut T {
+1.99 alloc\src\vec\mod.rs:741 pub const unsafe fn from_parts(ptr: NonNull<T>, length: usize, capacity: usize) -> Self {
+1.93 alloc\src\vec\mod.rs:836 pub const fn into_raw_parts(self) -> (*mut T, usize, usize) {
+1.99 alloc\src\vec\mod.rs:876 pub const fn into_parts(self) -> (NonNull<T>, usize, usize) {
+1.95 alloc\src\vec\mod.rs:1027 pub fn push_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\vec\mod.rs:2333 pub fn insert_mut(&mut self, index: usize, element: T) -> &mut T {
+1.91 alloc\src\collections\btree\map.rs:1624 pub fn extract_if<F, R>(&mut self, range: R, pred: F) -> ExtractIf<'_, K, V, R, F, A>
+1.91 alloc\src\collections\btree\map.rs:2130 pub struct ExtractIf<
+1.91 alloc\src\collections\btree\map.rs:2162 impl<K, V, R, F, A> fmt::Debug for ExtractIf<'_, K, V, R, F, A>
+1.91 alloc\src\collections\btree\map.rs:2174 impl<K, V, R, F, A: Allocator + Clone> Iterator for ExtractIf<'_, K, V, R, F, A>
+1.91 alloc\src\collections\btree\map.rs:2248 impl<K, V, R, F> FusedIterator for ExtractIf<'_, K, V, R, F>
+1.99 alloc\src\collections\vec_deque\mod.rs:1489 pub fn retain_back(&mut self, len: usize) {
+1.93 alloc\src\collections\vec_deque\mod.rs:2255 pub fn pop_front_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T> {
+1.93 alloc\src\collections\vec_deque\mod.rs:2277 pub fn pop_back_if(&mut self, predicate: impl FnOnce(&mut T) -> bool) -> Option<T> {
+1.95 alloc\src\collections\vec_deque\mod.rs:2313 pub fn push_front_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\collections\vec_deque\mod.rs:2356 pub fn push_back_mut(&mut self, value: T) -> &mut T {
+1.95 alloc\src\collections\vec_deque\mod.rs:2563 pub fn insert_mut(&mut self, index: usize, value: T) -> &mut T {
+1.92 alloc\src\collections\btree\map\entry.rs:337 pub fn insert_entry(self, value: V) -> OccupiedEntry<'a, K, V, A> {
+1.92 alloc\src\collections\btree\map\entry.rs:447 pub fn insert_entry(mut self, value: V) -> OccupiedEntry<'a, K, V, A> {
+1.91 std\src\path.rs:1728 pub fn add_extension<S: AsRef<OsStr>>(&mut self, extension: S) -> bool {
+1.98 std\src\path.rs:1813 pub fn into_string(self) -> Result<String, PathBuf> {
+1.91 std\src\path.rs:2261 impl cmp::PartialEq<PathBuf> for str {
+1.91 std\src\path.rs:2269 impl cmp::PartialEq<String> for PathBuf {
+1.91 std\src\path.rs:2277 impl cmp::PartialEq<PathBuf> for String {
+1.91 std\src\path.rs:2935 pub fn file_prefix(&self) -> Option<&OsStr> {
+1.94 std\src\sync\lazy_lock.rs:177 pub fn force_mut(this: &mut LazyLock<T, F>) -> &mut T {
+1.94 std\src\sync\lazy_lock.rs:283 pub fn get_mut(this: &mut LazyLock<T, F>) -> Option<&mut T> {
+1.94 std\src\sync\lazy_lock.rs:311 pub fn get(this: &LazyLock<T, F>) -> Option<&T> {
+1.96 std\src\sync\lazy_lock.rs:400 impl<T, F> From<T> for LazyLock<T, F> {
+1.92 std\src\sync\poison\rwlock.rs:883 pub fn downgrade(s: Self) -> RwLockReadGuard<'rwlock, T> {

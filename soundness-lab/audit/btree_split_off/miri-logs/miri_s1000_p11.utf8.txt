@@ -1,0 +1,98 @@
+cargo : warning: unused import: `std::collections::btree_map::IntoIter`
+строка:1 знак:239
++ ... 0_p$p.txt"; cargo +nightly miri run --quiet --bin tmp_btree_split_pan ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: unused..._map::IntoIter`:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ --> src\bin\tmp_btree_split_panic.rs:5:5
+  |
+5 | use std::collections::btree_map::IntoIter;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `env` is never used
+  --> src\bin\tmp_btree_split_panic.rs:21:4
+   |
+21 | fn env(name: &str, default: isize) -> isize {
+   |    ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+
+thread 'main' (1) panicked at src\bin\tmp_btree_split_panic.rs:17:40:
+comparator panic at call 11
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have a
+n effect
+caught_err=true comparisons=12 map.len=1000
+
+thread 'main' (1) panicked at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\all
+oc\src\collections\btree\navigate.rs:666:48:
+called `Option::unwrap()` on a `None` value
+error: abnormal termination: the program aborted execution
+  --> C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\collections\btree
+\mem.rs:22:13
+   |
+22 |             intrinsics::abort_immediate()
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ abnormal termination occurred here
+   |
+   = note: stack backtrace:
+           0: <alloc::collections::btree::mem::replace::PanicGuard as std::ops::Drop>::drop
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\mem.rs:22:13: 22:42
+           1: std::ptr::drop_glue::<alloc::collections::btree::mem::replace::PanicGuard> - shim(Some(alloc::collections
+::btree::mem::replace::PanicGuard))
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\core\src\ptr\mo
+d.rs:853:1: 855:25
+           2: alloc::collections::btree::mem::replace::<alloc::collections::btree::node::Handle<alloc::collections::btr
+ee::node::NodeRef<alloc::collections::btree::node::marker::Dying, Key, std::boxed::Box<i32>, alloc::collections::btree:
+:node::marker::Leaf>, alloc::collections::btree::node::marker::Edge>, alloc::collections::btree::node::Handle<alloc::co
+llections::btree::node::NodeRef<alloc::collections::btree::node::marker::Dying, Key, std::boxed::Box<i32>, alloc::colle
+ctions::btree::node::marker::LeafOrInternal>, alloc::collections::btree::node::marker::KV>, {closure@alloc::collections
+::btree::navigate::<impl alloc::collections::btree::node::Handle<alloc::collections::btree::node::NodeRef<alloc::collec
+tions::btree::node::marker::Dying, Key, std::boxed::Box<i32>, alloc::collections::btree::node::marker::Leaf>, alloc::co
+llections::btree::node::marker::Edge>>::deallocating_next_unchecked<std::alloc::Global>::{closure#0}}>
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\mem.rs:35:1: 35:2
+           3: alloc::collections::btree::navigate::<impl alloc::collections::btree::node::Handle<alloc::collections::bt
+ree::node::NodeRef<alloc::collections::btree::node::marker::Dying, Key, std::boxed::Box<i32>, alloc::collections::btree
+::node::marker::Leaf>, alloc::collections::btree::node::marker::Edge>>::deallocating_next_unchecked::<std::alloc::Globa
+l>
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\navigate.rs:665:9: 667:11
+           4: alloc::collections::btree::navigate::LazyLeafRange::<alloc::collections::btree::node::marker::Dying, Key,
+ std::boxed::Box<i32>>::deallocating_next_unchecked::<std::alloc::Global>
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\navigate.rs:200:18: 200:58
+           5: std::collections::btree_map::IntoIter::<Key, std::boxed::Box<i32>>::dying_next
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\map.rs:1957:27: 1957:85
+           6: <std::collections::btree_map::IntoIter<Key, std::boxed::Box<i32>> as std::ops::Drop>::drop
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\map.rs:1936:30: 1936:47
+           7: std::ptr::drop_glue::<std::collections::btree_map::IntoIter<Key, std::boxed::Box<i32>>> - shim(Some(std::
+collections::btree_map::IntoIter<Key, std::boxed::Box<i32>>))
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\core\src\ptr\mo
+d.rs:853:1: 855:25
+           8: std::mem::drop::<std::collections::btree_map::IntoIter<Key, std::boxed::Box<i32>>>
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\core\src\mem\mo
+d.rs:1051:1: 1051:2
+           9: <std::collections::BTreeMap<Key, std::boxed::Box<i32>> as std::ops::Drop>::drop
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\alloc\src\colle
+ctions\btree\map.rs:208:9: 208:53
+           10: std::ptr::drop_glue::<std::collections::BTreeMap<Key, std::boxed::Box<i32>>> - shim(Some(std::collection
+s::BTreeMap<Key, std::boxed::Box<i32>>))
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\core\src\ptr\mo
+d.rs:853:1: 855:25
+           11: std::mem::drop::<std::collections::BTreeMap<Key, std::boxed::Box<i32>>>
+               at C:\Users\╨Р╨┤╨╝╨╕╨╜╨╕╤Б╤В╤А╨░╤В╨╛╤А\AppData\Local\Temp\opencode\btree-rustsrc\library\core\src\mem\mo
+d.rs:1051:1: 1051:2
+           12: main
+               at src\bin\tmp_btree_split_panic.rs:43:5: 43:14
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 2 warnings emitted
+
