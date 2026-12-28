@@ -1,1 +1,5 @@
 /target/
+/soundness-lab/miri-lab/target/
+*.exe
+*.pdb
+/soundness-lab.zip

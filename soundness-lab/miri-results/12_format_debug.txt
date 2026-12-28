@@ -1,0 +1,44 @@
+warning: variable does not need to be mutable
+ --> src\bin\v12_format_debug.rs:5:13
+  |
+5 |     let mut arr = [[Box::new(42)]];
+  |         ----^^^
+  |         |
+  |         help: remove this `mut`
+  |
+  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+error: Undefined Behavior: constructing invalid value of type std::boxed::Box<i32>: encountered a dangling box (use-after-free)
+    --> C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\alloc\src\boxed.rs:2417:25
+     |
+2417 |         fmt::Debug::fmt(&**self, f)
+     |                         ^^^^^^^ Undefined Behavior occurred here
+     |
+     = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+     = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+     = note: stack backtrace:
+             0: <std::boxed::Box<i32> as std::fmt::Debug>::fmt
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\alloc\src\boxed.rs:2417:25: 2417:32
+             1: core::fmt::rt::Argument::<'_>::fmt
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\fmt\rt.rs:152:76: 152:95
+             2: std::fmt::write
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\fmt\mod.rs:1752:17: 1754:80
+             3: core::io::write::default_write_fmt::<std::io::StdoutLock<'_>>
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\io\write.rs:402:11: 402:40
+             4: <std::io::StdoutLock<'_> as std::io::Write>::write_fmt
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\core\src\io\write.rs:335:13: 335:42
+             5: <&std::io::Stdout as std::io::Write>::write_fmt
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\std\src\io\stdio.rs:825:9: 825:36
+             6: <std::io::Stdout as std::io::Write>::write_fmt
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\std\src\io\stdio.rs:799:9: 799:33
+             7: std::io::stdio::print_to::<std::io::Stdout>
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\std\src\io\stdio.rs:1152:21: 1152:47
+             8: std::io::_print
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\std\src\io\stdio.rs:1262:5: 1262:37
+             9: main
+                 at C:\Users\Администратор\.rustup\toolchains\nightly-x86_64-pc-windows-msvc\lib\rustlib\src\rust\library\std\src\macros.rs:148:9: 148:62
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error; 1 warning emitted
+
