@@ -1,0 +1,7 @@
+$ rustc +nightly -O D:\Test\soundness-lab\repros\16_match_guard_fake_borrow_null_box.rs -o v16_nightly_release.exe
+compile_exit=0
+run_exit=3221225477
+--- program stdout ---
+
+--- program stderr ---
+

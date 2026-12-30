@@ -158,9 +158,11 @@ rust-lang/rust#166316 и #160598. Исходник:
 ловит `unsafe` в вызываемых helper'ах, старых API и макросах.
 
 Скрипты `filtered_diff.py` / `scan_regressions.py` сравнили `library` stable
-1.99 и nightly 1.102: 497 изменённых файлов; фильтр по soundness-словам и
-регрессиям не выявил других исправлений памяти, кроме #158165 и правок
-документации/`dangling`-указателей.
+1.99 и nightly 1.102: 497 изменённых файлов; первичный фильтр по
+soundness-словам и регрессиям не выявил других исправлений памяти, кроме
+#158165 и правок документации/`dangling`-указателей. При последующем ручном
+разборе diff в `alloc/src/vec/into_iter.rs` было найдено исправление
+#162452 (см. раздел 8) — автоматический фильтр его пропустил.
 
 Глубже просмотрены (исходники stable, вывод — «бага не найдено»):
 
@@ -219,6 +221,130 @@ nightly Miri. Проверялись идеи с `if let` цепочками и 
 Ни один пробник не дал UB. Исходники и логи:
 `audit/let_chain_probes/`.
 
+### 8. `VecDeque` из исчерпанного `vec::IntoIter` (известный #162452)
+
+При ручном разборе отфильтрованного diff stable ↔ nightly найдено
+исправление в `alloc/src/vec/into_iter.rs` (`into_vecdeque`): в nightly 1.102
+добавлено условие `|| this.len() == 0`, нормализующее пустой диапазон в
+`0..0`, и новый `debug_assert`/precondition в
+`VecDeque::from_contiguous_raw_parts_in`. Далее баг был воспроизведён на
+stable 1.99.0.
+
+Механизм:
+
+- `vec![1u32, 2, 3].into_iter()` после полного исчерпания имеет
+  `ptr == end == buf + cap`, `len == 0`, `cap == 3`;
+- stable `into_vecdeque` (`alloc\src\vec\into_iter.rs:209-233`) передаёт в
+  `from_contiguous_raw_parts_in` диапазон `cap..cap` (для не-ZST);
+- `from_contiguous_raw_parts_in` (`vec_deque\mod.rs:929-947`) принимает его
+  и создаёт `VecDeque { head: 3, len: 0, cap: 3 }` — нарушение инварианта
+  `head < cap`;
+- `push_back(42)` пишет `42` в `buffer[0]`, а `pop_front()`
+  (`mod.rs:2197-2209`) вызывает `buffer_read(old_head = 3)`
+  (`mod.rs:208-210`) — читает 4 байта по смещению 12 в 12-байтовой
+  аллокации и возвращает мусор вместо `42`.
+
+Что сделано и проверено:
+
+- `repros/15_vecdeque_exhausted_into_iter_oob.rs` +
+  `miri-lab/src/bin/v15_vecdeque_exhausted_into_iter_oob.rs`
+  (`#![forbid(unsafe_code)]`);
+- нативно stable 1.99.0: debug — паника `assert_eq!`
+  (`left: Some(0)` / heap-dependent мусор, `right: Some(42)`, `exit=101`);
+  release с `assert_eq!` — аварийный выход `3221225501` (`0xC000001D`);
+  print-вариант возвращает heap-мусор (`Some(32761)` и т.п.);
+  crash-пробник с `Vec<Vec<Vec<u32>>>` печатает мусорные
+  `popped_len`/`popped_cap` и падает с `3221225477` (`0xC0000005`);
+- nightly 1.102: repro и print-вариант возвращают `Some(42)`, crash-пробник
+  проходит все 199 итераций (`popped_len=0 popped_cap=0`,
+  `completed without crash`);
+- stock nightly Miri: `NO_UB(exit=0)` — в nightly баг уже исправлен;
+- собран custom Miri sysroot из копии nightly-библиотеки, куда возвращены
+  stable-1.99 версии `into_vecdeque` и `from_contiguous_raw_parts_in`
+  (`MIRI_LIB_SRC=...\vecdeque-rustsrc\library`,
+  `MIRI_SYSROOT=...\vecdeque-sysroot`, `cargo +nightly miri setup`).
+  Запуск `v15` под этим sysroot даёт `exit=1`:
+  `error: Undefined Behavior: memory access failed: attempting to access
+  4 bytes, but got alloc215+0xc which is at or beyond the end of the
+  allocation of size 12 bytes` в `buffer_read` (`vec_deque\mod.rs:213`),
+  стек `buffer_read` → `pop_front` → `main`.
+
+Статус: **реальный stable-1.99 баг памяти (OOB-чтение, при владеющем `T` —
+invalid free/порча кучи), но уже известный upstream**:
+[rust-lang/rust#162452](https://github.com/rust-lang/rust/issues/162452),
+исправлен [PR #162462](https://github.com/rust-lang/rust/pull/162462)
+(milestone `1.100.0`, коммит `8bd0a5aff26444b137b61a0cb12a1fec67b8dcc7`).
+Не оригинальный результат. Подробности, исходники и логи:
+`audit/vecdeque_into_iter/`; stock-лог:
+`miri-results/15_vecdeque_exhausted_into_iter_oob.txt`.
+
+### 9. Match guards и fake borrows: #161578 (open) и #160599 (fixed)
+
+По наводке из списка upstream `I-unsound` проверены два бага borrowck,
+связанных с guard'ами `match`:
+
+1. **#161578** «match guards with unreachable success blocks ignore fake
+   borrows» (создан 2026-08-23, на 2026-12-30 **open**; PR с исправлением
+   #163948 тоже open). PoC `repros/16_match_guard_fake_borrow_null_box.rs`:
+
+   ```rust
+   let mut x: Option<Box<u64>> = Some(Box::new(7));
+   match x {
+       Some(_) if { x = None; false } && return => {}
+       Some(b) => println!("{b}"),
+       None => println!("none"),
+   }
+   ```
+
+   Success-block guard'а недостижим из-за `&& return`, fake read fake
+   borrow'а на `x` исчезает, поэтому guard может записать `x = None`, а
+   следующий arm читает payload `None` как `Box<u64>`.
+
+   - stock nightly Miri 1.102 (`miri-results/16_...txt`, `exit=1`):
+     `error: Undefined Behavior: constructing invalid value of type
+     std::boxed::Box<u64>: encountered a null box`;
+   - нативно stable 1.99.0 и nightly 1.102 (debug/release): компилируется
+     и падает с `3221225477` (`0xC0000005`, access violation).
+
+   Статус: подтверждённый memory-safety баг в безопасном Rust, затрагивает
+   и stable 1.99.0, и nightly 1.102; **известный upstream, не оригинальный**.
+
+2. **#160599** «Assignment in match guard leads to unsoundness» (создан
+   2026-08-06, закрыт 2026-10-23; исправлен PR #160902, milestone
+   `1.101.0`; PR не трогает `-Zpolonius=legacy`). PoC
+   `repros/17_match_guard_place_assign_null_ref.rs`:
+
+   ```rust
+   let mut a = (Some(&42u64), 0u8);
+   let mut b = (None::<&u64>, 0u8);
+   let mut p = &mut a;
+   match p.0 {
+       Some(_) if { p.1 = 1; p = &mut b; false } => unreachable!(),
+       Some(r) => println!("Some arm; p.0 = {:?}; &u64 at {:p}", p.0, r),
+       None => unreachable!(),
+   }
+   ```
+
+   `match p.0` создаёт binding `r` из place `(*p).0`; присваивание в guard'е
+   меняет `p` на `&mut b`, и `r` читает payload `None` из `b.0` как
+   `&u64` (null-ссылка).
+
+   - stock nightly Miri 1.102: `error[E0510]: cannot assign p in match
+     guard` — исправленный borrowck отклоняет код
+     (`miri-results/17_...txt`, `REJECTED`);
+   - nightly 1.102 с `RUSTFLAGS=-Zpolonius=legacy`: Miri даёт
+     `error: Undefined Behavior: constructing invalid value of type &u64:
+     encountered a null reference` (`exit=1`);
+   - нативно stable 1.99.0 debug/release и nightly legacy: печатают
+     `Some arm; p.0 = None; &u64 at 0x0`, `exit=0`; nightly по умолчанию —
+     ошибка компиляции E0510.
+
+   Статус: подтверждённый memory-safety баг stable 1.99.0, в nightly 1.102
+   уже исправлен; **известный upstream, не оригинальный**.
+
+Исходники, логи Miri и нативных прогонов, описание механизмов:
+`audit/match_guard_fake_borrows/`.
+
 ## Что НЕ найдено / текущий статус
 
 - Собственный **новый** UAF в безопасном Rust пока **не найден**.
@@ -227,10 +353,17 @@ nightly Miri. Проверялись идеи с `if let` цепочками и 
   неоригинальные.
 - `BTreeMap::split_off` (#158165) — реальный safe-баг в stable 1.99, но уже
   известен upstream (ночной abort-guard и regression test).
-- Новые stable-API 1.9x и diff stable↔nightly не дали явного кандидата;
-  часть кандидатов проверена только статически (в частности
-  `VecDeque::retain_back`, `BTreeMap::extract_if`, `BTreeMap::append`
-  требуют Miri-стресса с паникующими `Drop`/компараторами).
+- `VecDeque` из исчерпанного `vec::IntoIter` (`v15`, #162452) — реальный
+  OOB-read/invalid-free в stable 1.99, но уже исправлен upstream в 1.100.0
+  (в nightly 1.102 присутствует фикс).
+- Match guards: `v16` (#161578) — подтверждённый null-box UB, затрагивает
+  stable 1.99 и nightly 1.102, upstream issue открыт; `v17` (#160599) —
+  подтверждённый null-reference UB в stable 1.99, исправлен в nightly 1.102
+  (PR #160902, milestone 1.101.0). Оба известны upstream и не оригинальны.
+- Новые stable-API 1.9x и diff stable↔nightly (после находки #162452)
+  больше явных кандидатов не дали; часть кандидатов проверена только
+  статически (в частности `VecDeque::retain_back`, `BTreeMap::extract_if`,
+  `BTreeMap::append` требуют Miri-стресса с паникующими `Drop`/компараторами).
 - Компиляторные borrowck-гипотезы (let-chain) либо отклонены borrowck, либо
   упираются в runtime-проверки `RefCell` и не дают UB.
 
@@ -241,10 +374,15 @@ nightly Miri. Проверялись идеи с `if let` цепочками и 
    компаратора, счётчики drop).
 2. Продолжить поиск не-`#158165` ошибок panic-safety в `BTreeMap`, `BinaryHeap`,
    `sort`, `HashMap`/hashbrown, `String` под Miri.
-3. Искать новые borrowck-дыры вне классов #160525/#166316/#164705/#164738/
-   #165308: drop elaboration, async/generator state machines, match ergonomics,
-   временные области видимости.
-4. Любой кандидат оформлять как `repros/vNN_*.rs` + `miri-lab/src/bin/vNN_*.rs`,
+3. Искать новые borrowck-дыры вне классов #160525/#166316/#160599/#161578/
+   #164705/#164738/#165308: drop elaboration, async/generator state machines,
+   match ergonomics, временные области видимости.
+4. Из открытых upstream `I-unsound` не проверялись, например, #168337
+   (`slice::sort_by` Stacked Borrows UB при несогласованном компараторе;
+   проходит под Tree Borrows) и #168346 (`VecDeque::IntoIter` +
+   `try_trait_v2`, requires-nightly) — это не UAF/порча кучи в стабильном
+   Rust, но может быть полезно для полноты аудита.
+5. Любой кандидат оформлять как `repros/vNN_*.rs` + `miri-lab/src/bin/vNN_*.rs`,
    прогонять `python verify_miri.py` и сохранять лог в `miri-results/`.
-5. Если кандидат окажется уже известным upstream — честно помечать и не
+6. Если кандидат окажется уже известным upstream — честно помечать и не
    выдавать за оригинал.

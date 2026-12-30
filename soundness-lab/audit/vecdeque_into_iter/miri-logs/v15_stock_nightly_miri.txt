@@ -1,0 +1,4 @@
+# command: cargo +nightly miri run --quiet --bin v15_vecdeque_exhausted_into_iter_oob
+# cwd: miri-lab (stock nightly 1.102.0-nightly 995a63205 2026-12-14, no custom sysroot)
+exit=0
+# stdout+stderr: (empty)

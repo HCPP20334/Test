@@ -1,0 +1,13 @@
+error: Undefined Behavior: constructing invalid value of type &u64: encountered a null reference
+  --> src\bin\v17_match_guard_place_assign_null_ref.rs:18:14
+   |
+18 |         Some(r) => println!("Some arm; p.0 = {:?}; &u64 at {:p}", p.0, r),
+   |              ^ Undefined Behavior occurred here
+   |
+   = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+   = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+

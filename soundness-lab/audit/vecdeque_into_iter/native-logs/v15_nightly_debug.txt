@@ -1,0 +1,7 @@
+$ rustc +nightly D:\Test\soundness-lab\repros\15_vecdeque_exhausted_into_iter_oob.rs -o v15_nightly_debug.exe
+compile_exit=0
+run_exit=0
+--- program stdout ---
+
+--- program stderr ---
+

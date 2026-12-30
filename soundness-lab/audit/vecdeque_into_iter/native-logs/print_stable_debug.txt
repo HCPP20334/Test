@@ -1,0 +1,5 @@
+$ rustc print_variant.rs -o <temp>/print_stable_debug.exe
+compile_exit=0
+run_exit=0
+--- program stdout ---
+pop_front = Some(3997800)

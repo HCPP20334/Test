@@ -1,0 +1,25 @@
+error: Undefined Behavior: memory access failed: attempting to access 4 bytes, but got alloc215+0xc which is at or beyond the end of the allocation of size 12 bytes
+   --> C:\Users\Администратор\AppData\Local\Temp\opencode\vecdeque-rustsrc\library\alloc\src\collections\vec_deque\mod.rs:213:18
+    |
+213 |         unsafe { ptr::read(self.ptr().add(off.as_index())) }
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Undefined Behavior occurred here
+    |
+    = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+    = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+help: alloc215 was allocated here:
+   --> src\bin\v15_vecdeque_exhausted_into_iter_oob.rs:18:18
+    |
+ 18 |     let mut it = vec![1u32, 2, 3].into_iter();
+    |                  ^^^^^^^^^^^^^^^^
+    = note: stack backtrace:
+            0: std::collections::VecDeque::<u32>::buffer_read
+                at C:\Users\Администратор\AppData\Local\Temp\opencode\vecdeque-rustsrc\library\alloc\src\collections\vec_deque\mod.rs:213:18: 213:59
+            1: std::collections::VecDeque::<u32>::pop_front
+                at C:\Users\Администратор\AppData\Local\Temp\opencode\vecdeque-rustsrc\library\alloc\src\collections\vec_deque\mod.rs:2251:22: 2251:48
+            2: main
+                at src\bin\v15_vecdeque_exhausted_into_iter_oob.rs:29:13: 29:26
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+error: aborting due to 1 previous error
+

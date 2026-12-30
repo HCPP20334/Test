@@ -77,5 +77,22 @@
 - остальное — документация, `dangling`/`BoxRaw`/`RawVec` правки, новые
   нестабильные API и т.п.
 
+Первичный автоматический фильтр не поймал ещё одно исправление памяти,
+найденное позже при ручном разборе diff:
+
+- `alloc/src/vec/into_iter.rs` — `into_vecdeque`: добавлено
+  `|| this.len() == 0` (нормализация пустого диапазона в `0..0`);
+- `alloc/src/collections/vec_deque/mod.rs` — новый precondition и
+  `debug_assert` в `from_contiguous_raw_parts_in` (`initialized.start <
+  capacity`, кроме `0 == 0`).
+
+Это исправление
+[rust-lang/rust#162452](https://github.com/rust-lang/rust/issues/162452)
+(PR [#162462](https://github.com/rust-lang/rust/pull/162462), milestone
+`1.100.0`): в stable 1.99 сборка `VecDeque` из исчерпанного `vec::IntoIter`
+даёт `head == capacity` и OOB-чтение в `pop_front`. Воспроизведение и
+логи: `../vecdeque_into_iter/README.md`, `repros/15_*`. Результат не
+оригинальный — баг уже был известен upstream.
+
 Других исправлений памяти, которые можно было бы принять за новый кандидат,
-в отфильтрованном diff не обнаружено.
+в просмотренном diff не обнаружено; это не доказывает их отсутствия.

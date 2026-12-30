@@ -1,0 +1,14 @@
+$ rustc +nightly D:\Test\soundness-lab\repros\17_match_guard_place_assign_null_ref.rs -o v17_nightly_default.exe
+compile_exit=1
+--- compiler stderr ---
+error[E0510]: cannot assign `p` in match guard
+  --> D:\Test\soundness-lab\repros\17_match_guard_place_assign_null_ref.rs:17:31
+   |
+16 |     match p.0 {
+   |           --- value is immutable in match guard
+17 |         Some(_) if { p.1 = 1; p = &mut b; false } => unreachable!(),
+   |                               ^^^^^^^^^^ cannot assign
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0510`.

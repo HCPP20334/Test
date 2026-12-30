@@ -1,0 +1,7 @@
+$ rustc -O D:\Test\soundness-lab\repros\15_vecdeque_exhausted_into_iter_oob.rs -o v15_stable_release.exe
+compile_exit=0
+run_exit=3221225501
+--- program stdout ---
+
+--- program stderr ---
+

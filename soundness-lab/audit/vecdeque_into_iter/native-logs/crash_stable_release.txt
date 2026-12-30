@@ -1,0 +1,5 @@
+$ rustc -O crash_probe_nested_vec.rs -o <temp>/crash_stable_release.exe
+compile_exit=0
+run_exit=3221225477
+--- program stdout ---
+n=1 popped_len=33495998976491630 popped_cap=9223397796901046123

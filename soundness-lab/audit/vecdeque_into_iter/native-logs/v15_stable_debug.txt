@@ -1,0 +1,12 @@
+$ rustc D:\Test\soundness-lab\repros\15_vecdeque_exhausted_into_iter_oob.rs -o v15_stable_debug.exe
+compile_exit=0
+run_exit=101
+--- program stdout ---
+
+--- program stderr ---
+
+thread 'main' (26848) panicked at D:\Test\soundness-lab\repros\15_vecdeque_exhausted_into_iter_oob.rs:30:5:
+assertion `left == right` failed
+  left: Some(0)
+ right: Some(42)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,5 @@
+$ rustc +nightly -O print_variant.rs -o <temp>/print_nightly_release.exe
+compile_exit=0
+run_exit=0
+--- program stdout ---
+pop_front = Some(42)

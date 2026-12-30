@@ -1,0 +1,7 @@
+$ rustc +nightly -Zpolonius=legacy D:\Test\soundness-lab\repros\17_match_guard_place_assign_null_ref.rs -o v17_nightly_legacy_debug.exe
+compile_exit=0
+run_exit=0
+--- program stdout ---
+Some arm; p.0 = None; &u64 at 0x0
+--- program stderr ---
+

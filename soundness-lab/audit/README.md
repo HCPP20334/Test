@@ -15,6 +15,14 @@
   компаратора (#158165): исходники, описание, логи Miri.
 - `let_chain_probes/` — исходники и результаты let-chain/`RefCell` пробников
   `lc01`–`lc06`.
+- `vecdeque_into_iter/` — `VecDeque` из исчерпанного `vec::IntoIter`
+  (#162452, исправлено в 1.100.0): repro `v15`, crash-пробник, нативные
+  логи и Miri-логи (stock nightly + custom sysroot со stable-1.99
+  функциями).
+- `match_guard_fake_borrows/` — match guards и fake borrows: `v16`
+  (#161578, open; null box) и `v17` (#160599, исправлено PR #160902 в
+  1.101.0; null reference) — исходники, описание, нативные логи и
+  Miri-логи.
 
 Все текстовые логи, изначально сохранённые PowerShell в UTF-16, перекодированы
 в UTF-8; исходники `.rs` и `.py` скопированы без изменения логики.
