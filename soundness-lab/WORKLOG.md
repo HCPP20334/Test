@@ -10,6 +10,9 @@
 - `rustc 1.102.0-nightly (995a63205 2026-12-14)` — nightly;
 - `miri 0.1.0 (995a63205e 2026-12-14)`;
 - Windows `x86_64-pc-windows-msvc`;
+- WSL2 Debian 13 (trixie), glibc 2.41,
+  `rustc 1.99.0 (b940084d7 2026-09-28)` `x86_64-unknown-linux-gnu`
+  (для `rce-lab/src/main_linux.rs`);
 - исходники библиотек: `rust-src` для stable и nightly
   (`...\.rustup\toolchains\<toolchain>\lib\rustlib\src\rust\library`);
 - исходников компилятора (`rustc_borrowck` и т.п.) на диске нет, поэтому
@@ -344,6 +347,37 @@ invalid free/порча кучи), но уже известный upstream**:
 
 Исходники, логи Miri и нативных прогонов, описание механизмов:
 `audit/match_guard_fake_borrows/`.
+
+### 10. RCE-цепочка `rce-lab`: сборка Windows и Linux-вариант `main_linux.rs`
+
+Эксплуатационная часть `rce-lab` (демонстрация последствий #160525, не новый
+UAF) пересобрана и дополнена вторым вариантом под Linux x86_64:
+
+- `rce-lab/src/main.rs` — Windows x64, `ucrtbase!system("calc.exe")`;
+  сборка `cargo build --release --bin rce-lab`, запуск
+  `target\release\rce-lab.exe`: `exit=0`, `system("calc.exe") returned 0`,
+  Калькулятор запускается (проверено на rustc 1.99.0).
+- `rce-lab/src/main_linux.rs` — Linux x86_64, `glibc!system("id")`, тот же
+  UAF #160525 и hijack vtable, но overlap через tcache glibc (0x20-бин), а
+  адрес `system` ищется разбором ELF: `anchor` → `\x7fELF` exe → `PT_DYNAMIC`
+  → релокации `R_X86_64_{64,GLOB_DAT,JUMP_SLOT}` → разрешённый GOT-слот →
+  база libc → экспорт `system` по `.dynsym` (`DT_GNU_HASH`/`DT_HASH`).
+  Сборка и запуск в WSL2 Debian 13 (glibc 2.41, rustc 1.99.0
+  `x86_64-unknown-linux-gnu`):
+
+  ```sh
+  cargo build --release --bin main_linux --target x86_64-unknown-linux-gnu
+  ./target/x86_64-unknown-linux-gnu/release/main_linux
+  ```
+
+  Release-бинарник прогнан 3 раза подряд, debug — 1 раз; каждый запуск
+  печатал `uid=1000(dev) ...` от дочернего `id` и
+  `[+] system("id") returned 0`, `exit=0`. Адреса exe/libc разные между
+  запусками (ASLR обходится чтением памяти).
+- В `rce-lab/Cargo.toml` добавлены явные `[[bin]]` (`rce-lab`,
+  `main_linux`) и `default-run = "rce-lab"`, чтобы Windows- и Linux-сборки не
+  подменяли друг друга. Подробности и ожидаемый вывод —
+  `rce-lab/README.md`.
 
 ## Что НЕ найдено / текущий статус
 
